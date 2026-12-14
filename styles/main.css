@@ -4144,3 +4144,6 @@ html[lang^="ja"] .line-bubble__label-ja { display: inline; }
 /* Brand-colored text selection — small touch, reads as intentional design */
 ::selection { background: rgba(37, 99, 235, 0.22); color: inherit; }
 [data-theme="dark"] ::selection { background: rgba(96, 165, 250, 0.32); }
+
+/* Disable floating LINE contact launcher across all pages. */
+.line-bubble { display: none !important; }
