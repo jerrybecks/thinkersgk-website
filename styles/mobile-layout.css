@@ -52,3 +52,10 @@
   main .section-label { position: static !important; transform: none !important; }
   main .section-label + h2 { margin-top: .25rem; }
 }
+
+@media (max-width: 768px) {
+  main .hero-actions { margin-bottom: 1.25rem !important; }
+  main .hero-actions + p, main .hero-actions + .dp-hero__note { margin-top: 1.25rem !important; clear: both; }
+  .service-page-hero h1 { font-size: clamp(1.75rem, 7.5vw, 2.2rem) !important; line-height: 1.2 !important; }
+  .service-page-hero .service-hero-content p { font-size: 1rem; line-height: 1.6; }
+}
