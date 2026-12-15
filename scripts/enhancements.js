@@ -198,16 +198,16 @@
     if (!badge) return;
 
     var phrasesEn = [
-      'Bilingual IT delivery for companies operating in Japan',
-      'Field engineering across Tokyo and nationwide Japan',
-      'Cybersecurity, ITAD & managed services in Japan',
-      'One accountable IT partner for your Japan office'
+      'IT delivery partner in Japan for global MSPs',
+      'Onsite engineering in Tokyo and nationwide',
+      'ITAD, Wi-Fi surveys and asset lifecycle in Japan',
+      'One point of contact, in English and Japanese'
     ];
     var phrasesJa = [
-      '日本で事業を行う企業向けバイリンガルIT支援',
-      '東京・全国でのフィールドエンジニアリング',
-      'サイバーセキュリティ・ITAD・マネージドサービス',
-      '日本拠点に特化した、信頼できるITパートナー'
+      '海外MSPのための日本のITデリバリーパートナー',
+      '東京・全国でのオンサイトエンジニアリング',
+      'ITAD・Wi-Fiサーベイ・IT資産ライフサイクル',
+      '英語・日本語で一つの窓口'
     ];
 
     var idx = 0;
@@ -222,7 +222,7 @@
     function getLang() { return document.documentElement.getAttribute('lang') || 'en'; }
 
     function tick() {
-      var list = getLang() === 'ja' ? phrasesJa : phrasesEn;
+      var list = getLang().toLowerCase().indexOf('ja') === 0 ? phrasesJa : phrasesEn;
       var target = list[idx % list.length];
 
       if (pauseCount > 0) { pauseCount--; setTimeout(tick, 32); return; }

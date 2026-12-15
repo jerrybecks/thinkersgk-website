@@ -156,3 +156,7 @@
 .service-page-hero.tgk-hero-backdrop .tgk-hero-backdrop__map { opacity: 0.45; -webkit-mask-image: none; mask-image: none; }
 .service-page-hero.tgk-hero-backdrop .tgk-hero-backdrop__map svg { right: 0; left: 0; width: 100%; }
 .service-page-hero.tgk-hero-backdrop .tgk-city__labels { display: none; }
+/* Centred page headers: keep the map clear of the centred copy */
+@media (min-width: 761px) {
+  .page-header.tgk-hero-backdrop .tgk-hero-backdrop__map svg { width: 36%; right: 0; top: 2%; height: 96%; }
+}

@@ -59,3 +59,14 @@
   .service-page-hero h1 { font-size: clamp(1.75rem, 7.5vw, 2.2rem) !important; line-height: 1.2 !important; }
   .service-page-hero .service-hero-content p { font-size: 1rem; line-height: 1.6; }
 }
+
+/* Contact page: keep form and side panels inside the viewport on phones */
+@media (max-width: 760px) {
+  .contact-page .contact-layout > *,
+  .contact-page .contact-form-container,
+  .contact-page .contact-form-container > .card,
+  .contact-page .contact-info-block { min-width: 0; max-width: 100%; }
+  .contact-page .contact-paths__grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-page .contact-path { min-width: 0; }
+  .contact-page .contact-path strong, .contact-page .contact-path span, .contact-page .contact-path em { overflow-wrap: anywhere; }
+}

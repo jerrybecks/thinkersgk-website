@@ -13,7 +13,7 @@
     Tokyo: ['Tokyo', '東京'], Sapporo: ['Sapporo', '札幌'], Sendai: ['Sendai', '仙台'], Nagoya: ['Nagoya', '名古屋'],
     Osaka: ['Osaka', '大阪'], Hiroshima: ['Hiroshima', '広島'], Fukuoka: ['Fukuoka', '福岡']
   };
-  var LABEL_SIDE = { Tokyo: 'r', Sapporo: 'r', Sendai: 'r', Nagoya: 'b', Osaka: 't', Hiroshima: 't', Fukuoka: 'l' };
+  var LABEL_SIDE = { Tokyo: 'r', Sapporo: 'r', Sendai: 'r', Nagoya: 'b', Osaka: 't', Hiroshima: 't', Fukuoka: 'b' };
   var ORDER = ['Osaka', 'Sapporo', 'Fukuoka', 'Sendai', 'Nagoya', 'Hiroshima'];
 
   function mapSvg() {
