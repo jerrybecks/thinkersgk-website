@@ -361,8 +361,9 @@ body {
 .nav-dropdown__panel {
     position: absolute;
     top: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%) translateY(12px);
+    /* Anchor under the Services link so the panel never runs off the left edge */
+    left: -24px;
+    transform: translateY(12px);
     width: min(760px, calc(100vw - 40px));
     display: grid;
     grid-template-columns: 0.9fr 1.35fr;
@@ -390,7 +391,7 @@ body {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
 }
 
 @media (hover: hover) and (pointer: fine) {
