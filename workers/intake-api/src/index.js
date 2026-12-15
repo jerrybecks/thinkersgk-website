@@ -295,7 +295,8 @@ async function handleResendStatus(request, env) {
   return jsonResponse({
     hasResendKey: !!env.RESEND_API_KEY,
     resendFrom: env.RESEND_FROM || null,
-    forwardTo: env.FORWARD_TO || null
+    forwardTo: env.FORWARD_TO || null,
+    formNotifyTo: env.FORM_NOTIFY_TO || 'info@thinkersgk.com'
   });
 }
 
@@ -412,7 +413,8 @@ async function forwardToResend(env, submission) {
     ? `\n\n--- AI Qualification ---\nScore: ${q.score}/10 | Urgency: ${q.urgency} | Route: ${q.agent}\nSummary: ${q.summary}\nAction: ${q.suggested_response}`
     : '';
 
-  const to = env.FORWARD_TO || 'info@thinkersgk.com';
+  // Form enquiries go to FORM_NOTIFY_TO. FORWARD_TO is reserved for inbound mail forwarding (email-worker.js).
+  const to = env.FORM_NOTIFY_TO || 'info@thinkersgk.com';
   const from = env.RESEND_FROM || 'Thinkers GK <info@thinkersgk.com>';
   const subject = `${q ? `[Score:${q.score}] ` : ''}${submission.source === 'website-intake' ? 'AI Intake' : 'Inquiry'}: ${submission.service || 'General'} — ${submission.name}`;
   const text = [
