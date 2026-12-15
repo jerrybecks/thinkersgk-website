@@ -26,13 +26,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=82">
+  <link rel="stylesheet" href="styles/main.css?v=85">
   <link rel="stylesheet" href="styles/redesign.css?v=32">
   <link rel="stylesheet" href="styles/services-launch.css?v=6">
-  <script src="scripts/main.js?v=43"></script>
+  <link rel="stylesheet" href="styles/page-hero-backdrop.css?v=4">
+  <link rel="stylesheet" href="styles/mobile-layout.css?v=8">
+  <script src="scripts/main.js?v=48"></script>
   
 <button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
-<script src="scripts/enhancements.js?v=15" defer></script>
+<script src="scripts/enhancements.js?v=23" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="ef930246-c82a-48a7-a8a7-9b8dde1e0a78"></script>
   <script defer src="/js/analytics.js?v=1"></script>
   <script type="application/ld+json">
@@ -60,7 +62,8 @@
       <div class="nav-menu" id="navMenu">
   <a href="index.ja.html" data-nav-key="home" data-en="Home" data-ja="ホーム">ホーム</a>
   <a href="services.ja.html" data-nav-key="services" data-en="Services" data-ja="サービス">サービス</a>
-  <a href="itad-japan.html" data-nav-key="itad" data-en="ITAD Japan" data-ja="ITAD 日本">ITAD 日本</a>
+  <a href="itad-japan.ja.html" data-nav-key="itad" data-en="ITAD Japan" data-ja="ITAD 日本">ITAD 日本</a>
+  <a href="partners.ja.html" data-nav-key="partners" data-en="For MSPs" data-ja="MSPパートナー">MSPパートナー</a>
   <a href="why-us.ja.html" data-nav-key="why" data-en="Why Thinkers GK" data-ja="選ばれる理由" aria-current="page">選ばれる理由</a>
   <a href="how-we-work.ja.html" data-nav-key="process" data-en="How We Work" data-ja="進め方">進め方</a>
   <a href="blog/index.html" data-nav-key="insights" data-en="Insights" data-ja="インサイト">インサイト</a>
@@ -81,9 +84,9 @@
 
   <section class="page-header" tabindex="-1">
     <div class="container">
-      <div class="section-label" data-en="Why teams choose us" data-ja="選ばれる理由">選ばれる理由</div>
-      <h1 data-en="What clients are really buying is a clearer operating picture in Japan." data-ja="お客様が本当に必要としているのは、日本での運用全体が見える状態です。">お客様が本当に必要としているのは、日本での運用全体が見える状態です。</h1>
-      <p data-en="Companies rarely start with 'we need an operating picture.' They start with support pressure, project pressure, reporting pressure, or a single urgent issue. The reason they stay is that the work becomes more usable, more visible, and easier to manage." data-ja="企業が最初から「運用全体を見えるようにしたい」と言うことは多くありません。実際には、サポート負荷、案件の変化、報告の難しさ、あるいは単発の緊急課題から始まります。それでも継続して選ばれるのは、仕事の進め方がより使いやすく、見えやすく、管理しやすくなるからです。">企業が最初から「運用全体を見えるようにしたい」と言うことは多くありません。実際には、サポート負荷、案件の変化、報告の難しさ、あるいは単発の緊急課題から始まります。それでも継続して選ばれるのは、仕事の進め方がより使いやすく、見えやすく、管理しやすくなるからです。</p>
+      <div class="section-label" data-en="Why Thinkers GK" data-ja="選ばれる理由">選ばれる理由</div>
+      <h1 data-en="Why MSPs choose Thinkers GK for delivery in Japan." data-ja="海外MSPが日本でのデリバリーにThinkers GKを選ぶ理由。">海外MSPが日本でのデリバリーにThinkers GKを選ぶ理由。</h1>
+      <p data-en="One bilingual point of contact for ITAD, onsite engineering, Wi-Fi surveys and asset logistics across Japan. White-label delivery under your brand, with photos, asset lists, certificates and completion reports you can pass straight to your client." data-ja="ITAD、オンサイト対応、Wi-Fiサーベイ、IT資産物流を、日本全国で英日バイリンガルの単一窓口が担当。お客様ブランドでのホワイトラベル対応も可能で、写真、資産リスト、証明書、完了報告書をそのままお客様へ共有できます。">ITAD、オンサイト対応、Wi-Fiサーベイ、IT資産物流を、日本全国で英日バイリンガルの単一窓口が担当。お客様ブランドでのホワイトラベル対応も可能で、写真、資産リスト、証明書、完了報告書をそのままお客様へ共有できます。</p>
     </div>
   </section>
 
@@ -109,7 +112,7 @@
           </div>
         </div>
         <div class="why-us-visual">
-          <img src="assets/about-page-team-1200x500.jpg" alt="Thinkers GK team planning client operations in Japan" loading="lazy">
+          <img src="assets/about-page-team-1200x500.jpg?v=2" alt="東京のオフィス会議室で資産チェックリストを記入する様子" loading="lazy">
           <div class="why-us-visual__caption">
             <span data-en="Operational fit" data-ja="実務への適合">実務への適合</span>
             <strong data-en="The value is not just capability. It is capability that still works inside the real conditions of business in Japan." data-ja="価値は能力そのものではなく、日本の実務条件の中でも機能する能力であることです。">The value is not just capability. It is capability that still works inside the real conditions of business in Japan.</strong>
@@ -157,7 +160,7 @@
         <article class="why-us-trust-card">
           <span data-en="Data handling" data-ja="データ取扱い">データ取扱い</span>
           <h3 data-en="Secure destruction with certificates." data-ja="消去証明付きの安全処理。">消去証明付きの安全処理。</h3>
-          <p data-en="Certified processes align with NIST 800-88 and local requirements, with documentation delivered at the end of each project." data-ja="合意した手順、消去、記録整理を事前に定め、完了時にコンプライアンスや運用の説明に使える証跡を残します。">合意した手順、消去、記録整理を事前に定め、完了時にコンプライアンスや運用の説明に使える証跡を残します。</p>
+          <p data-en="NIST 800-88-aligned data erasure is available where required, with agreed records and disposal documentation." data-ja="NIST 800-88に沿ったデータ消去に対応し、合意した記録・廃棄書類を提供します。">NIST 800-88に沿ったデータ消去に対応し、合意した記録・廃棄書類を提供します。</p>
         </article>
         <article class="why-us-trust-card">
           <span data-en="Transparency" data-ja="透明性">透明性</span>
@@ -289,7 +292,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.ja.html" class="nav-brand"><img src="assets/logo-thinkers-new-transparent.png?v=20260531c" alt="Thinkers GK" class="nav-logo nav-logo--new"></a>
-        <p data-en="Bilingual IT services for local and international businesses across Japan." data-ja="日本国内企業と在日外資系企業向けのバイリンガルITサービス。">日本国内企業と在日外資系企業向けのバイリンガルITサービス。</p>
+        <p data-en="Your IT delivery partner in Japan. Tokyo-based, nationwide through vetted local partners." data-ja="日本におけるITデリバリーパートナー。東京を拠点に、国内パートナーと連携して全国対応。">日本におけるITデリバリーパートナー。東京を拠点に、国内パートナーと連携して全国対応。</p>
       </div>
       <div class="footer-col">
         <h4 data-en="Company" data-ja="会社情報">会社情報</h4>
@@ -304,13 +307,12 @@
       </div>
       <div class="footer-col">
         <h4 data-en="Services" data-ja="サービス">サービス</h4>
-        <a href="service-it-support.ja.html" data-en="IT Support" data-ja="ITサポート">ITサポート</a>
-        <a href="service-field-engineering.ja.html" data-en="Field Engineering" data-ja="フィールドエンジニアリング">フィールドエンジニアリング</a>
-        <a href="service-cybersecurity.ja.html" data-en="Cybersecurity" data-ja="サイバーセキュリティ">サイバーセキュリティ</a>
-        <a href="itad-japan.html" data-en="ITAD Japan" data-ja="ITAD 日本">ITAD 日本</a>
-        <a href="service-device-lifecycle.ja.html" data-en="Device Lifecycle" data-ja="デバイスライフサイクル">デバイスライフサイクル</a>
-        <a href="service-managed-services.ja.html" data-en="Managed Services" data-ja="マネージドサービス">マネージドサービス</a>
-        <a href="service-m365-saas.ja.html" data-en="Microsoft 365 &amp; Intune" data-ja="Microsoft 365 / Intune">Microsoft 365 / Intune</a>
+        <a href="itad-japan.ja.html" data-en="ITAD Japan" data-ja="ITAD 日本">ITAD 日本</a>
+        <a href="service-field-engineering.ja.html" data-en="Onsite Engineering &amp; Smart Hands" data-ja="オンサイトエンジニア">オンサイトエンジニア</a>
+        <a href="service-asset-lifecycle.ja.html" data-en="Asset Lifecycle" data-ja="IT資産ライフサイクル">IT資産ライフサイクル</a>
+        <a href="service-wifi-survey.ja.html" data-en="Ekahau Wi-Fi Surveys" data-ja="Ekahau Wi-Fiサーベイ">Ekahau Wi-Fiサーベイ</a>
+        <a href="partners.ja.html" data-en="MSP Partners" data-ja="MSPパートナー">MSPパートナー</a>
+        <a href="capability-statement.html" data-en="Capability Statement" data-ja="会社概要資料">会社概要資料</a>
       </div>
       <div class="footer-col">
         <h4 data-en="Contact" data-ja="連絡先">連絡先</h4>
@@ -318,26 +320,16 @@
         <a href="tel:+819063667901" data-en="+81 90-6366-7901" data-ja="090-6366-7901">090-6366-7901</a>
         <a href="https://www.linkedin.com/company/thinkers-gk/" class="footer-social-link footer-social-link--linkedin" target="_blank" rel="noopener noreferrer" aria-label="Thinkers GK on LinkedIn"><svg class="footer-social-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14Zm1.78 13.02H3.54V9H7.1v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span data-en="LinkedIn" data-ja="LinkedIn">LinkedIn</span></a>
         <a href="https://x.com/ThinkersGK" class="footer-social-link footer-social-link--x" target="_blank" rel="noopener noreferrer" aria-label="Thinkers GK on X"><span data-en="X" data-ja="X">X</span></a>
-        <a href="https://lin.ee/6Q3Z5jw" class="footer-social-link footer-social-link--line" target="_blank" rel="noopener noreferrer" aria-label="Thinkers GK on LINE"><span data-en="Add on LINE" data-ja="LINEで追加">LINEで追加</span></a>
         <span data-en="2F-C, Shibuya Dogenzaka Tokyu Bldg, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo" data-ja="〒150-0043 東京都渋谷区道玄坂1-10-8 渋谷道玄坂東急ビル2F-C">〒150-0043 東京都渋谷区道玄坂1-10-8 渋谷道玄坂東急ビル2F-C</span>
       </div>
     </div>
     <div class="footer-bottom"><p data-en="&copy; 2026 Thinkers GK (合同会社 Thinkers). All rights reserved." data-ja="&copy; 2026 Thinkers GK (合同会社 Thinkers). 全著作権所有。">&copy; 2026 Thinkers GK (合同会社 Thinkers). 全著作権所有。</p></div>
   </div>
 </footer>
-  <script src="js/chat-widget.js?v=10" defer></script>
+  
   <script src="scripts/scroll-reveal.js?v=2" defer></script>
 
-<a class="line-bubble"
-   href="https://line.me/R/ti/p/@111wnrsc"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Chat with us on LINE">
-  <svg class="line-bubble__icon" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true">
-    <path d="M160 32C75.6 32 8 87.4 8 155.4c0 60.9 53.5 111.9 125.7 121.4 4.9 1 11.5 3.2 13.2 7.4 1.5 3.8 1 9.7.5 13.6 0 0-1.7 10.6-2.1 12.9-.7 3.8-3 14.9 13 8.1 16-6.7 86.4-50.9 117.9-87.1 21.7-23.8 32.1-48 32.1-76.3C312 87.4 244.4 32 160 32zm-58.1 161.8h-30.7c-4.5 0-8-3.6-8-8v-61.5c0-4.5 3.6-8 8-8s8 3.6 8 8v53.5h22.7c4.5 0 8 3.6 8 8s-3.6 8-8 8zm32-8c0 4.5-3.6 8-8 8s-8-3.6-8-8v-61.5c0-4.5 3.6-8 8-8s8 3.6 8 8v61.5zm74.3 0c0 3.4-2.2 6.5-5.5 7.6-.8.3-1.7.4-2.5.4-2.5 0-4.9-1.2-6.4-3.2L154 153.7v32.1c0 4.5-3.6 8-8 8s-8-3.6-8-8v-61.5c0-3.4 2.2-6.5 5.5-7.6 3.4-1.2 7-.1 9 2.7l30.2 41V124.3c0-4.5 3.6-8 8-8s8 3.6 8 8v61.5zm51.9-30.7c4.5 0 8 3.6 8 8s-3.6 8-8 8h-22.7v14.7h22.7c4.5 0 8 3.6 8 8s-3.6 8-8 8h-30.7c-4.5 0-8-3.6-8-8v-30.6 -30.9c0-4.5 3.6-8 8-8h30.7c4.5 0 8 3.6 8 8s-3.6 8-8 8h-22.7v14.7h22.7z"/>
-  </svg>
-  <span class="line-bubble__label-en">Chat on LINE</span>
-  <span class="line-bubble__label-ja">LINEで相談</span>
-</a>
+
+<script src="scripts/page-hero-backdrop.js?v=3" defer></script>
 </body>
 </html>

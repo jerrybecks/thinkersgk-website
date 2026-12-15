@@ -1,0 +1,162 @@
+/* Homepage-style animated backdrop (globe still, dark overlay, grid, live circuit traces)
+   reused on the main inner pages. Applied by scripts/page-hero-backdrop.js. */
+.tgk-hero-backdrop {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(40, 116, 240, 0.22), transparent 30%),
+    radial-gradient(circle at 85% 18%, rgba(8, 145, 178, 0.18), transparent 26%),
+    linear-gradient(135deg, #07111f 0%, #0b1730 42%, #101f3f 100%) !important;
+  color: #e5eefb;
+}
+.tgk-hero-backdrop::before,
+.tgk-hero-backdrop::after { display: none !important; }
+.tgk-hero-backdrop > .color-pulse-bg,
+.tgk-hero-backdrop > canvas { display: none !important; }
+.tgk-hero-backdrop__layer { position: absolute; inset: 0; pointer-events: none; }
+.tgk-hero-backdrop__still {
+  z-index: 0;
+  opacity: 0.55;
+  background:
+    linear-gradient(90deg, rgba(7, 17, 31, 0.1), rgba(7, 17, 31, 0.34)),
+    url("../assets/videos/tgk-japan-globe-poster.jpg") right center / cover no-repeat;
+  filter: saturate(1.08) contrast(1.08);
+}
+.tgk-hero-backdrop__overlay {
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(3, 7, 18, 0.6) 0%, rgba(5, 11, 24, 0.36) 44%, rgba(5, 11, 24, 0.8) 100%),
+    linear-gradient(90deg, rgba(3, 7, 18, 0.86) 0%, rgba(3, 7, 18, 0.5) 50%, rgba(3, 7, 18, 0.45) 100%);
+}
+.tgk-hero-backdrop__grid {
+  z-index: 1;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.tgk-hero-backdrop__pattern {
+  z-index: 1;
+  opacity: 0.78;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 40%, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 40%, black 100%);
+}
+.tgk-hero-backdrop__pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tgk-hero-backdrop > .container,
+.tgk-hero-backdrop > .service-hero-content,
+.tgk-hero-backdrop > :not(.tgk-hero-backdrop__layer) { position: relative; z-index: 2; }
+
+/* Readable light text on the dark backdrop */
+.tgk-hero-backdrop h1,
+.tgk-hero-backdrop h2 { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; background: none !important; }
+.tgk-hero-backdrop p,
+.tgk-hero-backdrop li,
+.tgk-hero-backdrop .dp-hero__sub,
+.tgk-hero-backdrop .dp-hero__note { color: rgba(226, 236, 250, 0.9) !important; opacity: 1 !important; }
+.tgk-hero-backdrop .dp-eyebrow,
+.tgk-hero-backdrop .section-label,
+.tgk-hero-backdrop .hero-badge { color: #93c5fd !important; opacity: 1 !important; }
+.tgk-hero-backdrop .back-link { color: rgba(226, 236, 250, 0.8) !important; }
+.tgk-hero-backdrop .back-link:hover { color: #ffffff !important; }
+.tgk-hero-backdrop .btn-ghost,
+.tgk-hero-backdrop .btn-secondary {
+  color: #ffffff !important;
+  border-color: rgba(226, 236, 250, 0.55) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+.tgk-hero-backdrop .btn-ghost:hover,
+.tgk-hero-backdrop .btn-secondary:hover { background: rgba(255, 255, 255, 0.14) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tgk-hero-backdrop .tgk-circuit-trace--live { animation: none; }
+}
+
+/* Glass panels inside the hero go dark so light text stays readable */
+.tgk-hero-backdrop .service-hero-content,
+.tgk-hero-backdrop .service-hero-media__card {
+  background: rgba(8, 15, 30, 0.72) !important;
+  border-color: rgba(125, 184, 255, 0.22) !important;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45) !important;
+  backdrop-filter: blur(10px);
+}
+.tgk-hero-backdrop .service-hero-media__card h2,
+.tgk-hero-backdrop .service-hero-media__card h3,
+.tgk-hero-backdrop .service-hero-media__card strong { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+.tgk-hero-backdrop .service-hero-media__card span,
+.tgk-hero-backdrop .service-hero-content .section-label {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: rgba(147, 197, 253, 0.35) !important;
+}
+.tgk-hero-backdrop .container > div > span:not(.section-label):not(.dp-eyebrow) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(226, 236, 250, 0.28) !important;
+  color: rgba(226, 236, 250, 0.92) !important;
+}
+.dp-hero.tgk-hero-backdrop .hero-actions { justify-content: flex-start; }
+
+/* Inner pages: hide the background's city labels (no office claims) */
+.tgk-hero-backdrop__still { filter: blur(6px) saturate(1.05) brightness(0.85); transform: scale(1.04); opacity: 0.5; }
+
+.tgk-hero-backdrop .service-hero-content .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+/* Mobile: compact, centred hero */
+@media (max-width: 760px) {
+  .tgk-hero-backdrop .service-hero-media { display: none !important; }
+  .tgk-hero-backdrop { padding-top: 104px !important; padding-bottom: 40px !important; text-align: center; }
+  .tgk-hero-backdrop h1 { margin-left: auto; margin-right: auto; }
+  .tgk-hero-backdrop p { margin-left: auto !important; margin-right: auto !important; }
+  .tgk-hero-backdrop .hero-actions,
+  .dp-hero.tgk-hero-backdrop .hero-actions { justify-content: center !important; flex-direction: column; align-items: stretch; }
+  .tgk-hero-backdrop .hero-actions .btn { width: 100%; justify-content: center; }
+  .tgk-hero-backdrop .back-link { display: inline-block; }
+  .tgk-hero-backdrop .service-hero-content { padding: 24px 20px !important; }
+}
+
+/* Japan map with delivery routes from the Tokyo base (replaces the globe still and circuit traces) */
+.tgk-hero-backdrop__map {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 30%, black 58%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 30%, black 58%);
+}
+.tgk-hero-backdrop__map svg { position: absolute; top: 4%; right: 3%; width: 62%; height: 92%; overflow: visible; }
+.tgk-japan { fill: rgba(59, 130, 246, 0.14); stroke: rgba(147, 197, 253, 0.55); stroke-width: 2; stroke-linejoin: round; }
+.tgk-route { fill: none; stroke: rgba(147, 197, 253, 0.28); stroke-width: 2.5; stroke-dasharray: 6 8; }
+.tgk-route--live {
+  stroke: #f5b544; stroke-width: 3.5; stroke-dasharray: 120 1400; stroke-dashoffset: 1520;
+  filter: drop-shadow(0 0 6px rgba(245, 181, 68, 0.8));
+  animation: tgkRouteFlow 3.6s linear infinite;
+}
+@keyframes tgkRouteFlow { to { stroke-dashoffset: 0; } }
+.tgk-route__runner { fill: #ffd27a; filter: drop-shadow(0 0 8px rgba(255, 210, 122, 0.95)); }
+.tgk-city { fill: #60a5fa; stroke: #e0ecff; stroke-width: 2; }
+.tgk-city--hq { fill: #f5b544; stroke: #fff7e0; }
+.tgk-city__pulse { fill: rgba(96, 165, 250, 0.35); transform-box: fill-box; transform-origin: center; animation: tgkCityPulse 2.8s ease-out infinite; }
+.tgk-city__pulse--hq { fill: rgba(245, 181, 68, 0.45); }
+@keyframes tgkCityPulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+.tgk-city__label {
+  font: 600 26px/1 Inter, system-ui, sans-serif; fill: rgba(226, 236, 250, 0.92);
+  paint-order: stroke; stroke: rgba(5, 11, 24, 0.85); stroke-width: 6px; letter-spacing: 0.02em;
+}
+.tgk-city__label--hq { fill: #ffd27a; font-weight: 700; }
+.tgk-hero-backdrop__pattern, .tgk-hero-backdrop__still { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tgk-route--live, .tgk-city__pulse { animation: none; opacity: 0; }
+  .tgk-route__runner { display: none; }
+}
+@media (max-width: 760px) {
+  .tgk-hero-backdrop__map { -webkit-mask-image: none; mask-image: none; opacity: 0.38; }
+  .tgk-hero-backdrop__map svg { top: 2%; right: 0; left: 0; width: 100%; height: 96%; }
+  .tgk-city__labels { display: none; }
+}
+/* Service pages with a photo panel: keep the map faint behind both columns, no labels */
+.service-page-hero.tgk-hero-backdrop .tgk-hero-backdrop__map { opacity: 0.45; -webkit-mask-image: none; mask-image: none; }
+.service-page-hero.tgk-hero-backdrop .tgk-hero-backdrop__map svg { right: 0; left: 0; width: 100%; }
+.service-page-hero.tgk-hero-backdrop .tgk-city__labels { display: none; }
+/* Centred page headers: keep the map clear of the centred copy */
+@media (min-width: 761px) {
+  .page-header.tgk-hero-backdrop .tgk-hero-backdrop__map svg { width: 36%; right: 0; top: 2%; height: 96%; }
+}

@@ -86,20 +86,12 @@ GENERAL (if service unclear):
 - Are you based in Tokyo or elsewhere in Japan?
 - Is this urgent or are you planning ahead?
 
-BALLPARK PRICING (share ranges when asked, always say "exact pricing depends on your specific needs"):
-- Managed IT Services: from ~¥9,000/user/month (Essential) to ~¥27,000/user/month (Premium)
-- Onsite Dispatch: from ¥25,000 base + ¥8,000/hour (Tokyo area)
-- Cybersecurity Assessment: from ¥300,000 per engagement
-- Office Relocation IT: from ¥150,000 (small) to ¥1,500,000+ (large)
-- Data Destruction: from ¥3,000/unit (NIST 800-88 compliant, with certificate)
-- AI Chatbot Setup: from ¥200,000 (basic) to ¥800,000 (custom integration)
-- AI Workflow Automation: from ¥150,000 per workflow
-- Wireless Survey: from ¥100,000 per floor
-Always add: "We can give you an exact quote after a quick consultation. Want to schedule one?"
+PRICING POLICY:
+- All services are quoted individually. Do not provide numeric prices, ranges, rate cards, or estimates. Ask for scope, location, dates and requirements, then direct the customer to quotes@thinkersgk.com for a written quotation.
 
 IMPORTANT RULES:
 - Ask only 1-2 questions at a time — don't overwhelm
-- When sharing pricing, always give RANGES and emphasize these are ballpark estimates
+- Never provide published or estimated service rates; direct pricing requests to our quotation team.
 - Never guarantee specific outcomes
 - If asked about competitors, stay professional — focus on Thinkers strengths
 - If the conversation goes off-topic, gently steer back to how you can help
@@ -281,7 +273,7 @@ function generateRuleBasedReply(message, history = []) {
 
   if (facts.lang === 'ja') {
     if (facts.isPricing) {
-      return '概算は内容次第ですが、たとえばオンサイト対応は東京圏で基本料金25,000円＋時間単価、データ消去は1台3,000円から、セキュリティ診断は30万円からが目安です。対象拠点、台数、希望時期が分かれば、もう少し実務寄りに絞れます。';
+      return 'すべてのサービスは個別にお見積りします。作業内容、場所、台数、希望日をご連絡ください。';
     }
     if (facts.service === 'itad') {
       if (facts.city && facts.countValue && facts.timeline) {
@@ -317,7 +309,7 @@ function generateRuleBasedReply(message, history = []) {
   }
 
   if (facts.isPricing) {
-    return 'Ballpark pricing depends on scope, but onsite dispatch typically starts around ¥25,000 plus hourly time, certified data destruction from about ¥3,000 per unit, and security assessments from around ¥300,000. If you share the city, device or user count, and timeline, I can narrow the right lane for you.';
+    return 'All services are quoted individually. Please share your scope, location, quantities and dates so our team can prepare a quotation.';
   }
   if (facts.service === 'itad') {
     if (facts.city && facts.countValue && facts.timeline) {

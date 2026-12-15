@@ -198,16 +198,16 @@
     if (!badge) return;
 
     var phrasesEn = [
-      'Bilingual IT delivery for companies operating in Japan',
-      'Field engineering across Tokyo and nationwide Japan',
-      'Cybersecurity, ITAD & managed services in Japan',
-      'One accountable IT partner for your Japan office'
+      'IT delivery partner in Japan for global MSPs',
+      'Onsite engineering in Tokyo and nationwide',
+      'ITAD, Wi-Fi surveys and asset lifecycle in Japan',
+      'One point of contact, in English and Japanese'
     ];
     var phrasesJa = [
-      '日本で事業を行う企業向けバイリンガルIT支援',
-      '東京・全国でのフィールドエンジニアリング',
-      'サイバーセキュリティ・ITAD・マネージドサービス',
-      '日本拠点に特化した、信頼できるITパートナー'
+      '海外MSPのための日本のITデリバリーパートナー',
+      '東京・全国でのオンサイトエンジニアリング',
+      'ITAD・Wi-Fiサーベイ・IT資産ライフサイクル',
+      '英語・日本語で一つの窓口'
     ];
 
     var idx = 0;
@@ -222,7 +222,7 @@
     function getLang() { return document.documentElement.getAttribute('lang') || 'en'; }
 
     function tick() {
-      var list = getLang() === 'ja' ? phrasesJa : phrasesEn;
+      var list = getLang().toLowerCase().indexOf('ja') === 0 ? phrasesJa : phrasesEn;
       var target = list[idx % list.length];
 
       if (pauseCount > 0) { pauseCount--; setTimeout(tick, 32); return; }
@@ -241,8 +241,9 @@
     }
 
     /* Let hero load first, then start cycling */
-    charIdx = phrasesEn[0].length;
-    badge.textContent = phrasesEn[0];
+    var startList = getLang().toLowerCase().indexOf('ja') === 0 ? phrasesJa : phrasesEn;
+    charIdx = startList[0].length;
+    badge.textContent = startList[0];
     setTimeout(function () { deleting = true; tick(); }, 3400);
   }
 
@@ -307,7 +308,7 @@
         bodyJa: '優先順位を明確にし、統制を強め、リスク上昇時の対応を早めたいチーム向けの実務的なセキュリティ支援です。'
       },
       'service-field-engineering.html': {
-        image: 'assets/hero-field-engineering-1400x600.jpg',
+        image: 'assets/hero-field-engineering-1400x600.jpg?v=2',
         altEn: 'Field engineer working on-site',
         altJa: '現地作業を行うフィールドエンジニア',
         eyebrowEn: 'On-site execution',
@@ -703,7 +704,7 @@
       { match: 'first-post', image: assetPrefix + 'hero-it-support-1400x600.jpg', alt: 'Tokyo IT support team delivering modern service operations' },
       { match: 'sample-post-1', image: assetPrefix + 'hero-networking-1400x600.jpg', alt: 'Technology infrastructure planning and deployment' },
       { match: 'sample-post-2', image: assetPrefix + 'hero-access-control-1400x600.jpg', alt: 'Security operations and access management' },
-      { match: 'welcome-to-our-blog', image: assetPrefix + 'hero-field-engineering-1400x600.jpg', alt: 'Thinkers GK field engineering and onsite support' },
+      { match: 'welcome-to-our-blog', image: assetPrefix + 'hero-field-engineering-1400x600.jpg?v=2', alt: 'Thinkers GK field engineering and onsite support' },
       { match: 'bilingual-it-support', image: assetPrefix + 'blog-bilingual-support-800x500.jpg', alt: 'Bilingual IT service desk support for Japan operations' },
       { match: 'cybersecurity-basics', image: assetPrefix + 'hero-cybersecurity-1400x600.jpg', alt: 'Cybersecurity fundamentals and incident readiness' }
     ];
@@ -868,6 +869,7 @@
 
   // ── Boot ─────────────────────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.line-bubble,.line-cta-card,.contact-supporting__line,.footer-social-link--line,a[href^="https://line.me/"],a[href^="https://lin.ee/"]').forEach(function(el){el.remove();});
     initScrollProgress();
     initCardSpotlight();
     initCardTilt();

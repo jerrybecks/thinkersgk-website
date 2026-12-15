@@ -54,9 +54,9 @@
 
     function getBrowserLang() {
         var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || navigator.userLanguage || 'en'];
-        return langs.some(function(lang) {
-            return /^ja(?:-|$)/i.test(lang || '');
-        }) ? 'ja' : 'en';
+        // Only the visitor's first (preferred) language counts. Many English-speaking
+        // visitors list Japanese as a secondary language.
+        return /^ja(?:-|$)/i.test(langs[0] || '') ? 'ja' : 'en';
     }
 
     function hasManualLangPreference() {
@@ -73,7 +73,7 @@
 
         if (lang === 'ja') {
             if (/\.ja\.html$/i.test(file)) return null;
-            if (file === 'index.html' || file === 'services.html' || file === 'privacy-policy.html') {
+            if (file === 'index.html' || file === 'services.html' || file === 'privacy-policy.html' || file === 'itad-japan.html' || file === 'partners.html' || file === 'service-wifi-survey.html') {
                 return basePath + file.replace(/\.html$/i, '.ja.html') + window.location.search + window.location.hash;
             }
             return null;
@@ -105,9 +105,12 @@
     function getLang() {
         var path = window.location.pathname || '';
         var stored = localStorage.getItem(LANG_KEY);
+        var queryLang = new URLSearchParams(window.location.search).get('lang');
+        if (queryLang === 'en' || queryLang === 'ja') return queryLang;
         var pathForcesJapanese = /\.ja\.html$|\.jp\.html$|\/blog\/blog\.html$/i.test(path);
         if (pathForcesJapanese) return 'ja';
-        if (stored === 'en' || stored === 'ja') return stored;
+        // A stored language only wins if the visitor chose it with the EN/JP toggle.
+        if (hasManualLangPreference() && (stored === 'en' || stored === 'ja')) return stored;
         return getBrowserLang();
     }
 
@@ -165,24 +168,24 @@
                 '<div class="nav-dropdown__intro">' +
                     '<div class="nav-dropdown__eyebrow" data-en="Explore" data-ja="サービス一覧">Explore</div>' +
                     '<a href="' + servicesHref + '" class="nav-dropdown__overview" data-en="View all services" data-ja="すべてのサービスを見る">View all services</a>' +
-                    '<p data-en="Practical IT delivery in Japan, from user support to field execution and lifecycle work." data-ja="ユーザー支援から現地対応、資産ライフサイクルまで、日本国内の実務的なIT支援。">Practical IT delivery in Japan, from user support to field execution and lifecycle work.</p>' +
+                    '<p data-en="IT delivery partner in Japan for MSPs: ITAD, onsite engineering, Wi-Fi surveys and asset lifecycle." data-ja="海外MSP向けの日本のITデリバリーパートナー。ITAD、オンサイト対応、Wi-Fiサーベイ、IT資産ライフサイクル。">IT delivery partner in Japan for MSPs: ITAD, onsite engineering, Wi-Fi surveys and asset lifecycle.</p>' +
                 '</div>' +
                 '<div class="nav-dropdown__links">' +
-                    '<a href="' + prefix + 'service-it-support' + localizedSuffix + '.html" class="nav-dropdown__link">' +
-                        '<strong data-en="IT Support" data-ja="ITサポート">IT Support</strong>' +
-                        '<span data-en="Bilingual user support and day-to-day IT operations." data-ja="バイリンガルのユーザー支援と日常IT運用。">Bilingual user support and day-to-day IT operations.</span>' +
+                    '<a href="' + prefix + 'itad-japan' + localizedSuffix + '.html" class="nav-dropdown__link">' +
+                        '<strong data-en="ITAD Japan" data-ja="ITAD（IT資産処分）">ITAD Japan</strong>' +
+                        '<span data-en="Collection, secure data wiping, disposal, certificates and buyback." data-ja="回収、データ消去、適正処分、証明書発行、買取。">Collection, secure data wiping, disposal, certificates and buyback.</span>' +
                     '</a>' +
-                    '<a href="' + prefix + 'service-managed-services' + localizedSuffix + '.html" class="nav-dropdown__link">' +
-                        '<strong data-en="Managed Services" data-ja="マネージドサービス">Managed Services</strong>' +
-                        '<span data-en="Reporting, vendor coordination, and accountable ongoing support." data-ja="報告、ベンダー調整、継続的な運用支援。">Reporting, vendor coordination, and accountable ongoing support.</span>' +
+                    '<a href="' + prefix + 'service-field-engineering' + localizedSuffix + '.html" class="nav-dropdown__link">' +
+                        '<strong data-en="Onsite Engineering &amp; Smart Hands" data-ja="オンサイトエンジニアリング・スマートハンズ">Onsite Engineering &amp; Smart Hands</strong>' +
+                        '<span data-en="Runbook-based installs, troubleshooting, rack-and-stack, AV and deployments." data-ja="手順書に沿った設置、障害対応、ラック作業、AV機器、端末展開。">Runbook-based installs, troubleshooting, rack-and-stack, AV and deployments.</span>' +
                     '</a>' +
-                    '<a href="' + prefix + 'service-cybersecurity' + localizedSuffix + '.html" class="nav-dropdown__link">' +
-                        '<strong data-en="Cybersecurity" data-ja="サイバーセキュリティ">Cybersecurity</strong>' +
-                        '<span data-en="Assessments, risk reduction, and practical security work." data-ja="評価、リスク低減、実務的なセキュリティ支援。">Assessments, risk reduction, and practical security work.</span>' +
+                    '<a href="' + prefix + 'service-wifi-survey' + localizedSuffix + '.html" class="nav-dropdown__link">' +
+                        '<strong data-en="Ekahau Wi-Fi Surveys" data-ja="Ekahau Wi-Fiサーベイ">Ekahau Wi-Fi Surveys</strong>' +
+                        '<span data-en="APOS, post-installation validation and wireless troubleshooting." data-ja="APOS調査、導入後検証、無線トラブル調査。">APOS, post-installation validation and wireless troubleshooting.</span>' +
                     '</a>' +
                     '<a href="' + prefix + 'service-asset-lifecycle' + localizedSuffix + '.html" class="nav-dropdown__link">' +
-                        '<strong data-en="IT Asset Lifecycle" data-ja="IT資産ライフサイクル">IT Asset Lifecycle</strong>' +
-                        '<span data-en="Deployment, recovery, and controlled end-of-life handling." data-ja="導入、回収、適切な廃棄・更改対応。">Deployment, recovery, and controlled end-of-life handling.</span>' +
+                        '<strong data-en="IT Asset Lifecycle &amp; Logistics" data-ja="IT資産ライフサイクル・物流支援">IT Asset Lifecycle &amp; Logistics</strong>' +
+                        '<span data-en="Offboarding retrieval, inspection, serial tracking, storage and redeployment." data-ja="退職時の回収、検品、シリアル管理、保管、再展開。">Offboarding retrieval, inspection, serial tracking, storage and redeployment.</span>' +
                     '</a>' +
                 '</div>' +
             '</div>';

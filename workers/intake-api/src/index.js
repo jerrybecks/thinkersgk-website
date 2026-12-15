@@ -240,10 +240,7 @@ async function processWithAI(env, submission) {
   // Step 3: Send AI-enhanced Telegram notification
   await notifyTelegram(env, enrichedSubmission);
 
-  // Step 4: Forward to Web3Forms as email backup
-  await forwardToWeb3Forms(env, enrichedSubmission);
-
-  // Step 5: Direct email via Resend (primary when configured)
+  // Step 4: Direct email via Resend
   await forwardToResend(env, enrichedSubmission);
 }
 
@@ -402,37 +399,6 @@ async function notifyTelegram(env, submission) {
     if (!res.ok) console.error('Telegram API error:', await res.text());
   } catch (err) {
     console.error('Telegram notification failed:', err);
-  }
-}
-
-// ─── Web3Forms Backup ──────────────────────────────────────────────
-
-async function forwardToWeb3Forms(env, submission) {
-  if (!env.WEB3FORMS_KEY) return;
-
-  const q = submission.qualification;
-  const aiInfo = q
-    ? `\n\n--- AI Qualification ---\nScore: ${q.score}/10 | Urgency: ${q.urgency} | Route: ${q.agent}\nSummary: ${q.summary}\nAction: ${q.suggested_response}`
-    : '';
-
-  try {
-    await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        access_key: env.WEB3FORMS_KEY,
-        subject: `${q ? `[Score:${q.score}] ` : ''}${submission.source === 'website-intake' ? 'AI Intake' : 'Inquiry'}: ${submission.service || 'General'} — ${submission.name}`,
-        from_name: 'Thinkers GK Website',
-        name: submission.name,
-        email: submission.email,
-        company: submission.company,
-        service: submission.service,
-        message: submission.message + aiInfo,
-        country: submission.country
-      })
-    });
-  } catch (err) {
-    console.error('Web3Forms forwarding failed:', err);
   }
 }
 

@@ -361,8 +361,9 @@ body {
 .nav-dropdown__panel {
     position: absolute;
     top: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%) translateY(12px);
+    /* Anchor under the Services link so the panel never runs off the left edge */
+    left: -24px;
+    transform: translateY(12px);
     width: min(760px, calc(100vw - 40px));
     display: grid;
     grid-template-columns: 0.9fr 1.35fr;
@@ -390,7 +391,7 @@ body {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1333,6 +1334,7 @@ article[id] {
 .footer-bottom {
     padding-top: 24px;
     border-top: 1px solid var(--color-border-light);
+    text-align: center;
 }
 
 .footer-bottom p {
@@ -4144,3 +4146,10 @@ html[lang^="ja"] .line-bubble__label-ja { display: inline; }
 /* Brand-colored text selection — small touch, reads as intentional design */
 ::selection { background: rgba(37, 99, 235, 0.22); color: inherit; }
 [data-theme="dark"] ::selection { background: rgba(96, 165, 250, 0.32); }
+
+/* Disable floating LINE contact launcher across all pages. */
+.line-bubble { display: none !important; }
+
+/* Contact channels: professional web enquiry and email only. */
+.line-bubble,.line-cta-card,.contact-supporting__line,.footer-social-link--line,a[href^="https://line.me/"],a[href^="https://lin.ee/"]{display:none!important}
+.quote-guidance{margin-bottom:.85rem;padding:.85rem 1rem;border:1px solid var(--color-border);border-left:3px solid var(--color-accent);border-radius:var(--radius-sm);background:var(--color-bg-alt);color:var(--color-text-secondary);line-height:1.55;font-size:.95rem}.quote-guidance p{margin:0}

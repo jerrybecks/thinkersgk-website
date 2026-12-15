@@ -125,8 +125,8 @@ def check_analytics_disclosure(errors: list[str]) -> None:
         errors.append("HTML pages: existing Umami Cloud script reference is missing")
 
     disclosures = {
-        "privacy-policy.html": ("Google Analytics 4", "GA4", "Umami Cloud", "denied by default", "Umami's data collection"),
-        "privacy-policy.ja.html": ("Google Analytics 4", "GA4", "Umami Cloud", "初期状態で拒否", "Umamiのデータ収集"),
+        "privacy-policy.html": ("Google Analytics 4", "GA4", "Umami Cloud", "denied by default", "does not use cookies"),
+        "privacy-policy.ja.html": ("Google Analytics 4", "GA4", "Umami Cloud", "初期状態で拒否", "Cookieを使用しない"),
     }
     for rel, markers in disclosures.items():
         text = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")
@@ -235,9 +235,9 @@ def check_contact_fallbacks(errors: list[str]) -> None:
 def check_search_console_cleanup(errors: list[str]) -> None:
     homepage = (ROOT / "index.html").read_text(encoding="utf-8", errors="ignore")
     important_pages = (
-        "service-managed-services.html",
         "itad-japan.html",
-        "service-office-relocation.html",
+        "partners.html",
+        "service-field-engineering.html",
         "contact.html",
     )
     for page in important_pages:
@@ -246,10 +246,10 @@ def check_search_console_cleanup(errors: list[str]) -> None:
 
     services = (ROOT / "services.html").read_text(encoding="utf-8", errors="ignore")
     focused_pages = (
-        "service-project-management.html",
-        "service-data-backup.html",
-        "service-zero-trust.html",
-        "service-ai-integration.html",
+        "itad-japan.html",
+        "service-field-engineering.html",
+        "service-wifi-survey.html",
+        "partners.html",
     )
     for page in focused_pages:
         if f'href="{page}"' not in services:
