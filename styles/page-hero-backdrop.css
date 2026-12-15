@@ -114,3 +114,45 @@
   .tgk-hero-backdrop .back-link { display: inline-block; }
   .tgk-hero-backdrop .service-hero-content { padding: 24px 20px !important; }
 }
+
+/* Japan map with delivery routes from the Tokyo base (replaces the globe still and circuit traces) */
+.tgk-hero-backdrop__map {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 30%, black 58%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 30%, black 58%);
+}
+.tgk-hero-backdrop__map svg { position: absolute; top: 4%; right: 3%; width: 62%; height: 92%; overflow: visible; }
+.tgk-japan { fill: rgba(59, 130, 246, 0.14); stroke: rgba(147, 197, 253, 0.55); stroke-width: 2; stroke-linejoin: round; }
+.tgk-route { fill: none; stroke: rgba(147, 197, 253, 0.28); stroke-width: 2.5; stroke-dasharray: 6 8; }
+.tgk-route--live {
+  stroke: #f5b544; stroke-width: 3.5; stroke-dasharray: 120 1400; stroke-dashoffset: 1520;
+  filter: drop-shadow(0 0 6px rgba(245, 181, 68, 0.8));
+  animation: tgkRouteFlow 3.6s linear infinite;
+}
+@keyframes tgkRouteFlow { to { stroke-dashoffset: 0; } }
+.tgk-route__runner { fill: #ffd27a; filter: drop-shadow(0 0 8px rgba(255, 210, 122, 0.95)); }
+.tgk-city { fill: #60a5fa; stroke: #e0ecff; stroke-width: 2; }
+.tgk-city--hq { fill: #f5b544; stroke: #fff7e0; }
+.tgk-city__pulse { fill: rgba(96, 165, 250, 0.35); transform-box: fill-box; transform-origin: center; animation: tgkCityPulse 2.8s ease-out infinite; }
+.tgk-city__pulse--hq { fill: rgba(245, 181, 68, 0.45); }
+@keyframes tgkCityPulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+.tgk-city__label {
+  font: 600 26px/1 Inter, system-ui, sans-serif; fill: rgba(226, 236, 250, 0.92);
+  paint-order: stroke; stroke: rgba(5, 11, 24, 0.85); stroke-width: 6px; letter-spacing: 0.02em;
+}
+.tgk-city__label--hq { fill: #ffd27a; font-weight: 700; }
+.tgk-hero-backdrop__pattern, .tgk-hero-backdrop__still { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tgk-route--live, .tgk-city__pulse { animation: none; opacity: 0; }
+  .tgk-route__runner { display: none; }
+}
+@media (max-width: 760px) {
+  .tgk-hero-backdrop__map { -webkit-mask-image: none; mask-image: none; opacity: 0.38; }
+  .tgk-hero-backdrop__map svg { top: 2%; right: 0; left: 0; width: 100%; height: 96%; }
+  .tgk-city__labels { display: none; }
+}
+/* Service pages with a photo panel: keep the map faint behind both columns, no labels */
+.service-page-hero.tgk-hero-backdrop .tgk-hero-backdrop__map { opacity: 0.45; -webkit-mask-image: none; mask-image: none; }
+.service-page-hero.tgk-hero-backdrop .tgk-hero-backdrop__map svg { right: 0; left: 0; width: 100%; }
+.service-page-hero.tgk-hero-backdrop .tgk-city__labels { display: none; }
