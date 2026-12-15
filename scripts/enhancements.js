@@ -868,6 +868,7 @@
 
   // ── Boot ─────────────────────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.line-bubble,.line-cta-card,.contact-supporting__line,.footer-social-link--line,a[href^="https://line.me/"],a[href^="https://lin.ee/"]').forEach(function(el){el.remove();});
     initScrollProgress();
     initCardSpotlight();
     initCardTilt();
