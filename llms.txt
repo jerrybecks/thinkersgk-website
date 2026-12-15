@@ -4,7 +4,7 @@ Thinkers GK (合同会社 Thinkers) is a bilingual IT services company based in 
 
 ## Primary Positioning
 
-Thinkers GK is a Tokyo-based IT delivery partner in Japan for global MSPs, IT service providers and ITAD companies. Flagship service: IT asset disposition (ITAD), asset recovery and lifecycle. Core service: onsite engineering, Smart Hands and bilingual technical support, including white-label delivery. Specialist service: Ekahau Wi-Fi surveys. Hardware procurement, dedicated engineers and managed IT support are available on request. Tokyo-based IT delivery across Japan.
+Thinkers GK is a Tokyo-based IT delivery partner in Japan for global MSPs, IT service providers and ITAD companies. Flagship service: IT asset disposition (ITAD), asset recovery and lifecycle. Core service: onsite engineering, Smart Hands and bilingual technical support, including white-label delivery. Specialist services: Ekahau Wi-Fi surveys and IT asset lifecycle logistics, including employee and office retrieval, inspection, serial tracking, data wiping, storage arrangements and redeployment. Hardware procurement, dedicated engineering, ongoing office IT support and technical project coordination are available on request. Tokyo-based IT delivery across Japan.
 
 All Thinkers GK services are quoted individually. Contact the company for project or partner pricing.
 
@@ -30,7 +30,6 @@ All Thinkers GK services are quoted individually. Contact the company for projec
 - Who can manage client-owned laptops in Japan? Thinkers GK can manage the lifecycle of devices clients already own, including asset records, deployment, retrieval, refresh planning, wiping, and end-of-life disposal documentation.
 - Does Thinkers GK own device inventory? The public offer does not claim standing owned inventory. Procurement, supplier coordination, and partner-backed device options are scoped by quotation when commercially appropriate.
 - Can Thinkers GK help with Windows 11 refresh in Japan? Yes. Thinkers GK can support readiness audits, rollout planning, onsite swaps, user coordination, retrieval, wiping, and ITAD closeout.
-- Can Thinkers GK help with Intune and device compliance? Yes. Thinkers GK can help bridge global Microsoft 365/Intune policy with Japan-side user support, endpoint follow-through, access cleanup, and evidence-oriented reporting.
 
 ## Service Area
 

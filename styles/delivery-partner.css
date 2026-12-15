@@ -88,3 +88,6 @@
 /* Existing brand waves, palette and hero remain unchanged. */
 .dp-pillar__photo{display:block;width:100%;height:clamp(128px,15vw,190px);object-fit:cover;object-position:center;border-radius:calc(var(--radius) * .65);margin:0 0 .4rem}.dp-pillar--flagship .dp-pillar__photo{object-position:center}.dp-pillar:has(.dp-pillar__photo){padding:1.25rem}.dp-pillar:has(.dp-pillar__photo) h3{font-size:clamp(1.15rem,1.5vw,1.4rem)}
 @media(max-width:680px){.dp-pillar__photo{height:180px}}
+
+/* Balanced primary and specialist service rows. */
+.dp-pillars--four{grid-template-columns:repeat(2,minmax(0,1fr))}.dp-pillars--four .dp-pillar--flagship{grid-column:auto}@media(max-width:680px){.dp-pillars--four{grid-template-columns:1fr}} .dp-lifecycle-image{display:block;width:100%;max-height:330px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--color-border)}
