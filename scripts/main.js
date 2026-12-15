@@ -73,6 +73,13 @@
 
         if (lang === 'ja') {
             if (/\.ja\.html$/i.test(file)) return null;
+            var jaAlt = document.querySelector('link[rel="alternate"][hreflang="ja"]');
+            if (jaAlt && jaAlt.getAttribute('href')) {
+                try {
+                    var target = new URL(jaAlt.getAttribute('href'), window.location.href);
+                    if (/\.ja\.html$/i.test(target.pathname)) return target.pathname + window.location.search + window.location.hash;
+                } catch (e) {}
+            }
             if (file === 'index.html' || file === 'services.html' || file === 'privacy-policy.html' || file === 'itad-japan.html' || file === 'partners.html' || file === 'service-wifi-survey.html') {
                 return basePath + file.replace(/\.html$/i, '.ja.html') + window.location.search + window.location.hash;
             }
