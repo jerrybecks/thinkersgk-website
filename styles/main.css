@@ -4147,3 +4147,7 @@ html[lang^="ja"] .line-bubble__label-ja { display: inline; }
 
 /* Disable floating LINE contact launcher across all pages. */
 .line-bubble { display: none !important; }
+
+/* Contact channels: professional web enquiry and email only. */
+.line-bubble,.line-cta-card,.contact-supporting__line,.footer-social-link--line,a[href^="https://line.me/"],a[href^="https://lin.ee/"]{display:none!important}
+.quote-guidance{margin-bottom:.85rem;padding:.85rem 1rem;border:1px solid var(--color-border);border-left:3px solid var(--color-accent);border-radius:var(--radius-sm);background:var(--color-bg-alt);color:var(--color-text-secondary);line-height:1.55;font-size:.95rem}.quote-guidance p{margin:0}
