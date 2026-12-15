@@ -94,3 +94,9 @@
 
 /* Two core services lead, with compact specialist offerings underneath. */
 .dp-pillars--four .dp-pillar--primary{padding:1.5rem;gap:.8rem}.dp-pillars--four .dp-pillar--primary .dp-pillar__photo{height:clamp(170px,18vw,230px)}.dp-pillars--four .dp-pillar--primary h3{font-size:clamp(1.3rem,2vw,1.65rem)}.dp-pillars--four .dp-pillar--specialist{padding:1.3rem;gap:.55rem;box-shadow:none}.dp-pillars--four .dp-pillar--specialist h3{font-size:1.15rem}.dp-pillars--four .dp-pillar--specialist ul{font-size:.88rem;line-height:1.5}.dp-pillars--four .dp-pillar--specialist .dp-pillar__tag{background:transparent;color:var(--color-text-secondary);padding:0}.dp-pillars--four .dp-pillar--specialist p{font-size:.95rem}@media(max-width:680px){.dp-pillars--four .dp-pillar--primary{padding:1.15rem}.dp-pillars--four .dp-pillar--primary .dp-pillar__photo{height:180px}}
+
+/* Services overview: keep the decorative shell beneath the hero and use theme-aware, high-contrast text. */
+.dp-hero--services { position: relative; z-index: 1; color: var(--color-text); }
+.dp-hero--services h1 { color: var(--color-text); -webkit-text-fill-color: currentColor; opacity: 1; }
+.dp-hero--services p.dp-hero__sub { color: var(--color-text); opacity: 1; }
+.dp-hero--services .dp-eyebrow { color: var(--color-text); opacity: 1; }
