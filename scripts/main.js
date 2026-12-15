@@ -73,7 +73,7 @@
 
         if (lang === 'ja') {
             if (/\.ja\.html$/i.test(file)) return null;
-            if (file === 'index.html' || file === 'services.html' || file === 'privacy-policy.html') {
+            if (file === 'index.html' || file === 'services.html' || file === 'privacy-policy.html' || file === 'itad-japan.html' || file === 'partners.html' || file === 'service-wifi-survey.html') {
                 return basePath + file.replace(/\.html$/i, '.ja.html') + window.location.search + window.location.hash;
             }
             return null;
@@ -171,7 +171,7 @@
                     '<p data-en="IT delivery partner in Japan for MSPs: ITAD, onsite engineering and specialist services." data-ja="海外MSP向けの日本のITデリバリーパートナー。ITAD、オンサイト対応、専門サービス。">IT delivery partner in Japan for MSPs: ITAD, onsite engineering and specialist services.</p>' +
                 '</div>' +
                 '<div class="nav-dropdown__links">' +
-                    '<a href="' + prefix + 'itad-japan.html" class="nav-dropdown__link">' +
+                    '<a href="' + prefix + 'itad-japan' + localizedSuffix + '.html" class="nav-dropdown__link">' +
                         '<strong data-en="ITAD Japan" data-ja="ITAD（IT資産処分）">ITAD Japan</strong>' +
                         '<span data-en="Collection, secure data wiping, disposal, certificates and buyback." data-ja="回収、データ消去、適正処分、証明書発行、買取。">Collection, secure data wiping, disposal, certificates and buyback.</span>' +
                     '</a>' +
@@ -179,7 +179,7 @@
                         '<strong data-en="Onsite Engineering &amp; Smart Hands" data-ja="オンサイトエンジニアリング・スマートハンズ">Onsite Engineering &amp; Smart Hands</strong>' +
                         '<span data-en="Runbook-based installs, troubleshooting, rack-and-stack, AV and deployments." data-ja="手順書に沿った設置、障害対応、ラック作業、AV機器、端末展開。">Runbook-based installs, troubleshooting, rack-and-stack, AV and deployments.</span>' +
                     '</a>' +
-                    '<a href="' + prefix + 'service-wifi-survey.html" class="nav-dropdown__link">' +
+                    '<a href="' + prefix + 'service-wifi-survey' + localizedSuffix + '.html" class="nav-dropdown__link">' +
                         '<strong data-en="Ekahau Wi-Fi Surveys" data-ja="Ekahau Wi-Fiサーベイ">Ekahau Wi-Fi Surveys</strong>' +
                         '<span data-en="APOS, post-installation validation and wireless troubleshooting." data-ja="APOS調査、導入後検証、無線トラブル調査。">APOS, post-installation validation and wireless troubleshooting.</span>' +
                     '</a>' +

@@ -58,8 +58,8 @@ function navigationMarkup(file, html) {
     const items = [
         ['home', localizedFile('index', japanese), 'Home', 'ホーム'],
         ['services', localizedFile('services', japanese), 'Services', 'サービス'],
-        ['itad', 'itad-japan.html', 'ITAD Japan', 'ITAD 日本'],
-        ['partners', 'partners.html', 'For MSPs', 'MSPパートナー'],
+        ['itad', localizedFile('itad-japan', japanese), 'ITAD Japan', 'ITAD 日本'],
+        ['partners', localizedFile('partners', japanese), 'For MSPs', 'MSPパートナー'],
         ['why', localizedFile('why-us', japanese), 'Why Thinkers GK', '選ばれる理由'],
         ['process', localizedFile('how-we-work', japanese), 'How We Work', '進め方'],
         ['insights', 'blog/index.html', 'Insights', 'インサイト'],
@@ -111,11 +111,11 @@ function footerMarkup(file, html) {
       </div>
       <div class="footer-col">
         <h4 data-en="Services" data-ja="サービス">${text('Services', 'サービス')}</h4>
-        <a href="${href('itad-japan.html')}" data-en="ITAD Japan" data-ja="ITAD 日本">${text('ITAD Japan', 'ITAD 日本')}</a>
+        <a href="${local('itad-japan')}" data-en="ITAD Japan" data-ja="ITAD 日本">${text('ITAD Japan', 'ITAD 日本')}</a>
         <a href="${local('service-field-engineering')}" data-en="Onsite Engineering &amp; Smart Hands" data-ja="オンサイトエンジニア">${text('Onsite Engineering &amp; Smart Hands', 'オンサイトエンジニア')}</a>
         <a href="${local('service-asset-lifecycle')}" data-en="Asset Lifecycle" data-ja="IT資産ライフサイクル">${text('Asset Lifecycle', 'IT資産ライフサイクル')}</a>
-        <a href="${href('service-wifi-survey.html')}" data-en="Ekahau Wi-Fi Surveys" data-ja="Ekahau Wi-Fiサーベイ">${text('Ekahau Wi-Fi Surveys', 'Ekahau Wi-Fiサーベイ')}</a>
-        <a href="${href('partners.html')}" data-en="MSP Partners" data-ja="MSPパートナー">${text('MSP Partners', 'MSPパートナー')}</a>
+        <a href="${local('service-wifi-survey')}" data-en="Ekahau Wi-Fi Surveys" data-ja="Ekahau Wi-Fiサーベイ">${text('Ekahau Wi-Fi Surveys', 'Ekahau Wi-Fiサーベイ')}</a>
+        <a href="${local('partners')}" data-en="MSP Partners" data-ja="MSPパートナー">${text('MSP Partners', 'MSPパートナー')}</a>
         <a href="${href('capability-statement.html')}" data-en="Capability Statement" data-ja="会社概要資料">${text('Capability Statement', '会社概要資料')}</a>
       </div>
       <div class="footer-col">
