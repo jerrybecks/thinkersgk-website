@@ -103,6 +103,7 @@ function footerMarkup(file, html) {
         <a href="${local('about')}" data-en="About" data-ja="会社概要">${text('About', '会社概要')}</a>
         <a href="${local('services')}" data-en="Services" data-ja="サービス">${text('Services', 'サービス')}</a>
         <a href="${local('why-us')}" data-en="Why Thinkers GK" data-ja="選ばれる理由">${text('Why Thinkers GK', '選ばれる理由')}</a>
+        <a href="${href('case-studies.html')}" data-en="Case Studies" data-ja="導入事例">${text('Case Studies', '導入事例')}</a>
         <a href="${local('how-we-work')}" data-en="How We Work" data-ja="進め方">${text('How We Work', '進め方')}</a>
         <a href="${href('blog/index.html')}" data-en="Insights" data-ja="インサイト">${text('Insights', 'インサイト')}</a>
         <a href="${local('contact')}" data-en="Contact Us" data-ja="お問い合わせ">${text('Contact Us', 'お問い合わせ')}</a>

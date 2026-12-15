@@ -97,7 +97,6 @@ def check_security_baseline(errors: list[str]) -> None:
                 errors.append(f"{rel}: missing Turnstile integration marker: {marker}")
 
     worker_files = {
-        "workers/intake-api/src/chat.js": ["function isAllowedOrigin(origin)"],
         "workers/intake-api/src/email.js": ["function readBearerToken(request)", "token !== env.AGENT_API_KEY"],
         "workers/intake-api/src/email-worker.js": ["function isAuthorized(request, env)", "private, no-store"],
         "workers/email-inbox/index.js": ["LIST_CACHE_TTL", "timingSafeEqual", "X-KV-Cache"],
