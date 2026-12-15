@@ -241,8 +241,9 @@
     }
 
     /* Let hero load first, then start cycling */
-    charIdx = phrasesEn[0].length;
-    badge.textContent = phrasesEn[0];
+    var startList = getLang().toLowerCase().indexOf('ja') === 0 ? phrasesJa : phrasesEn;
+    charIdx = startList[0].length;
+    badge.textContent = startList[0];
     setTimeout(function () { deleting = true; tick(); }, 3400);
   }
 
