@@ -54,9 +54,9 @@
 
     function getBrowserLang() {
         var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || navigator.userLanguage || 'en'];
-        return langs.some(function(lang) {
-            return /^ja(?:-|$)/i.test(lang || '');
-        }) ? 'ja' : 'en';
+        // Only the visitor's first (preferred) language counts. Many English-speaking
+        // visitors list Japanese as a secondary language.
+        return /^ja(?:-|$)/i.test(langs[0] || '') ? 'ja' : 'en';
     }
 
     function hasManualLangPreference() {
@@ -105,9 +105,12 @@
     function getLang() {
         var path = window.location.pathname || '';
         var stored = localStorage.getItem(LANG_KEY);
+        var queryLang = new URLSearchParams(window.location.search).get('lang');
+        if (queryLang === 'en' || queryLang === 'ja') return queryLang;
         var pathForcesJapanese = /\.ja\.html$|\.jp\.html$|\/blog\/blog\.html$/i.test(path);
         if (pathForcesJapanese) return 'ja';
-        if (stored === 'en' || stored === 'ja') return stored;
+        // A stored language only wins if the visitor chose it with the EN/JP toggle.
+        if (hasManualLangPreference() && (stored === 'en' || stored === 'ja')) return stored;
         return getBrowserLang();
     }
 
