@@ -307,7 +307,7 @@
         bodyJa: '優先順位を明確にし、統制を強め、リスク上昇時の対応を早めたいチーム向けの実務的なセキュリティ支援です。'
       },
       'service-field-engineering.html': {
-        image: 'assets/hero-field-engineering-1400x600.jpg',
+        image: 'assets/hero-field-engineering-1400x600.jpg?v=2',
         altEn: 'Field engineer working on-site',
         altJa: '現地作業を行うフィールドエンジニア',
         eyebrowEn: 'On-site execution',
@@ -703,7 +703,7 @@
       { match: 'first-post', image: assetPrefix + 'hero-it-support-1400x600.jpg', alt: 'Tokyo IT support team delivering modern service operations' },
       { match: 'sample-post-1', image: assetPrefix + 'hero-networking-1400x600.jpg', alt: 'Technology infrastructure planning and deployment' },
       { match: 'sample-post-2', image: assetPrefix + 'hero-access-control-1400x600.jpg', alt: 'Security operations and access management' },
-      { match: 'welcome-to-our-blog', image: assetPrefix + 'hero-field-engineering-1400x600.jpg', alt: 'Thinkers GK field engineering and onsite support' },
+      { match: 'welcome-to-our-blog', image: assetPrefix + 'hero-field-engineering-1400x600.jpg?v=2', alt: 'Thinkers GK field engineering and onsite support' },
       { match: 'bilingual-it-support', image: assetPrefix + 'blog-bilingual-support-800x500.jpg', alt: 'Bilingual IT service desk support for Japan operations' },
       { match: 'cybersecurity-basics', image: assetPrefix + 'hero-cybersecurity-1400x600.jpg', alt: 'Cybersecurity fundamentals and incident readiness' }
     ];
