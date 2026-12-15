@@ -41,7 +41,7 @@ function currentSection(file) {
     if (/^(?:service-(?!itad)|services)(?:.*)?\.html$/i.test(name)) return 'services';
     if (/^(?:itad-japan|service-itad)(?:\.ja)?\.html$/i.test(name)) return 'itad';
     if (/^(?:partners|capability-statement)(?:\.ja)?\.html$/i.test(name)) return 'partners';
-    if (/^(?:why-us|about|case-studies)(?:\.ja)?\.html$/i.test(name)) return 'why';
+    if (/^(?:why-us|about)(?:\.ja)?\.html$/i.test(name)) return 'why';
     if (/^how-we-work(?:\.ja)?\.html$/i.test(name)) return 'process';
     if (/^(?:contact|get-started)(?:\.ja)?\.html$/i.test(name)) return 'contact';
     return '';
