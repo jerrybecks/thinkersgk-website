@@ -88,3 +88,11 @@ main .dp-head .dp-eyebrow, main .dp-head .section-label { justify-content: cente
 .about-page .section-header-flex { flex-direction: column; align-items: center; text-align: center; }
 .about-page .section-header-flex > * { margin-left: auto; margin-right: auto; }
 main section > .container > .section-label { display: table; margin-left: auto; margin-right: auto; }
+
+/* Insights: reading lanes as a centred 2x2 grid with centred intro */
+.blog-lanes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; max-width: 920px; margin-left: auto; margin-right: auto; }
+@media (max-width: 760px) { .blog-lanes-grid { grid-template-columns: minmax(0, 1fr) !important; } }
+main .section-header-flex { flex-direction: column; align-items: center; text-align: center; }
+main .section-header-flex > * { margin-left: auto; margin-right: auto; }
+main .section-header-flex .section-label { display: table; margin-left: auto; margin-right: auto; }
+main .section-header-flex h2::after { margin-left: auto !important; margin-right: auto !important; }
