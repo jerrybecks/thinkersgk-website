@@ -91,3 +91,6 @@
 
 /* Balanced primary and specialist service rows. */
 .dp-pillars--four{grid-template-columns:repeat(2,minmax(0,1fr))}.dp-pillars--four .dp-pillar--flagship{grid-column:auto}@media(max-width:680px){.dp-pillars--four{grid-template-columns:1fr}} .dp-lifecycle-image{display:block;width:100%;max-height:330px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--color-border)}
+
+/* Two core services lead, with compact specialist offerings underneath. */
+.dp-pillars--four .dp-pillar--primary{padding:1.5rem;gap:.8rem}.dp-pillars--four .dp-pillar--primary .dp-pillar__photo{height:clamp(170px,18vw,230px)}.dp-pillars--four .dp-pillar--primary h3{font-size:clamp(1.3rem,2vw,1.65rem)}.dp-pillars--four .dp-pillar--specialist{padding:1.3rem;gap:.55rem;box-shadow:none}.dp-pillars--four .dp-pillar--specialist h3{font-size:1.15rem}.dp-pillars--four .dp-pillar--specialist ul{font-size:.88rem;line-height:1.5}.dp-pillars--four .dp-pillar--specialist .dp-pillar__tag{background:transparent;color:var(--color-text-secondary);padding:0}.dp-pillars--four .dp-pillar--specialist p{font-size:.95rem}@media(max-width:680px){.dp-pillars--four .dp-pillar--primary{padding:1.15rem}.dp-pillars--four .dp-pillar--primary .dp-pillar__photo{height:180px}}
