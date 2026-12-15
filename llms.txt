@@ -4,24 +4,25 @@ Thinkers GK (合同会社 Thinkers) is a bilingual IT services company based in 
 
 ## Primary Positioning
 
-Thinkers GK is a Japan device lifecycle and IT operations partner for foreign companies. The company helps teams deploy, support, track, retrieve, wipe, and retire company devices while keeping records, handoffs, and closeout documentation understandable for headquarters and local staff.
+Thinkers GK is a Tokyo-based IT delivery partner in Japan for global MSPs, IT service providers and ITAD companies. Flagship service: IT asset disposition (ITAD), asset recovery and lifecycle. Core service: onsite engineering, Smart Hands and bilingual technical support, including white-label delivery. Specialist service: Ekahau Wi-Fi surveys. Hardware procurement, dedicated engineers and managed IT support are available on request. Tokyo-based, nationwide through vetted local partners.
+
+Published starting rates (Tokyo 23 wards, standard weekday onsite work, travel and tax extra): JPY 8,000 per hour; JPY 16,000 minimum visit up to 2 hours; JPY 28,000 half day up to 4 hours; JPY 48,000 full day up to 8 hours. ITAD and Wi-Fi surveys are quoted per project.
 
 ## Primary Website
 
 - Home: https://www.thinkersgk.com/
 - Services: https://www.thinkersgk.com/services.html
+- For MSPs / partners: https://www.thinkersgk.com/partners.html
+- Capability statement: https://www.thinkersgk.com/capability-statement.html
 - Contact: https://www.thinkersgk.com/contact.html
 - Blog: https://www.thinkersgk.com/blog/
 
 ## Core Services
 
-- Device Lifecycle and Asset Management: https://www.thinkersgk.com/service-device-lifecycle.html
-- IT Asset Disposal (ITAD) Japan: https://www.thinkersgk.com/itad-japan.html
-- Bilingual IT Support and Managed Services: https://www.thinkersgk.com/service-it-support.html
-- Field Engineering and Onsite Dispatch: https://www.thinkersgk.com/service-field-engineering.html
-- Microsoft 365, Intune, and SaaS Support: https://www.thinkersgk.com/service-m365-saas.html
-- Practical Security Cleanup: https://www.thinkersgk.com/service-cybersecurity.html
-- Managed Services: https://www.thinkersgk.com/service-managed-services.html
+- IT Asset Disposition (ITAD) Japan: https://www.thinkersgk.com/itad-japan.html
+- Onsite Engineering and Smart Hands: https://www.thinkersgk.com/service-field-engineering.html
+- Ekahau Wi-Fi Surveys: https://www.thinkersgk.com/service-wifi-survey.html
+- IT Asset Lifecycle: https://www.thinkersgk.com/service-asset-lifecycle.html
 
 ## High-Intent Buyer Questions Answered
 
