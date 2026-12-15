@@ -1,0 +1,54 @@
+/* Mobile layout pass (<=768px): centred heroes, section heads and buttons.
+   Card body text stays left-aligned for readability. */
+@media (max-width: 768px) {
+  /* Heroes */
+  main > section:first-child .container,
+  .dp-hero .container,
+  .page-header .container,
+  .service-hero-content,
+  .home-cinematic-hero__copy { text-align: center; }
+  .dp-hero h1, .page-header h1, .service-page-hero h1, .home-cinematic-hero__copy h1,
+  .dp-hero p, .page-header p, .service-page-hero p, .home-cinematic-hero__copy .hero-sub {
+    margin-left: auto !important; margin-right: auto !important;
+  }
+  .hero-badge { display: inline-block; margin: 0 auto 1rem !important; position: relative; z-index: 2; }
+  .home-cinematic-hero__headline-stack h1 { margin-top: .5rem; }
+
+  /* Section heads */
+  main .section-label, main .dp-eyebrow {
+    display: block; width: fit-content; max-width: 100%;
+    margin-left: auto !important; margin-right: auto !important; margin-bottom: .6rem;
+    text-align: center;
+  }
+  main .dp-head, main .section-header, main .contact-paths__intro,
+  main .dp-head p, main .section-header p,
+  main section > .container > h2,
+  main section > .container > h2 + p,
+  main section > .container > .section-label + h2,
+  main section > .container > div > h2 { text-align: center; margin-left: auto; margin-right: auto; }
+  main h2 + .accent-line, main h2 + [class*="divider"] { margin-left: auto; margin-right: auto; }
+
+  /* Buttons: stacked, same width, centred */
+  main .hero-actions,
+  main .cta-actions,
+  main [class*="__actions"] {
+    display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+    width: 100%; max-width: 420px; margin-left: auto !important; margin-right: auto !important; gap: .75rem;
+  }
+  main .btn:not(.nav-cta) {
+    display: flex; width: 100%; max-width: 420px; justify-content: center; text-align: center;
+    margin-left: auto; margin-right: auto;
+  }
+  main p > .btn:only-child { margin-left: auto; margin-right: auto; }
+  main .card .btn, main .dp-pillar .btn, main .dp-item .btn { max-width: none; }
+
+  /* Cards keep left-aligned text but sit centred */
+  main .card, main .dp-pillar, main .dp-item, main .contact-path { margin-left: auto; margin-right: auto; }
+}
+
+@media (max-width: 768px) {
+  main h2::after { margin-left: auto; margin-right: auto; }
+  main .card h2::after, main .dp-pillar h2::after { margin-left: 0; }
+  main .section-label { position: static !important; transform: none !important; }
+  main .section-label + h2 { margin-top: .25rem; }
+}

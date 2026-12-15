@@ -168,7 +168,7 @@
                 '<div class="nav-dropdown__intro">' +
                     '<div class="nav-dropdown__eyebrow" data-en="Explore" data-ja="サービス一覧">Explore</div>' +
                     '<a href="' + servicesHref + '" class="nav-dropdown__overview" data-en="View all services" data-ja="すべてのサービスを見る">View all services</a>' +
-                    '<p data-en="IT delivery partner in Japan for MSPs: ITAD, onsite engineering and specialist services." data-ja="海外MSP向けの日本のITデリバリーパートナー。ITAD、オンサイト対応、専門サービス。">IT delivery partner in Japan for MSPs: ITAD, onsite engineering and specialist services.</p>' +
+                    '<p data-en="IT delivery partner in Japan for MSPs: ITAD, onsite engineering, Wi-Fi surveys and asset lifecycle." data-ja="海外MSP向けの日本のITデリバリーパートナー。ITAD、オンサイト対応、Wi-Fiサーベイ、IT資産ライフサイクル。">IT delivery partner in Japan for MSPs: ITAD, onsite engineering, Wi-Fi surveys and asset lifecycle.</p>' +
                 '</div>' +
                 '<div class="nav-dropdown__links">' +
                     '<a href="' + prefix + 'itad-japan' + localizedSuffix + '.html" class="nav-dropdown__link">' +

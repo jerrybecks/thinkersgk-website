@@ -96,3 +96,21 @@
   color: rgba(226, 236, 250, 0.92) !important;
 }
 .dp-hero.tgk-hero-backdrop .hero-actions { justify-content: flex-start; }
+
+/* Inner pages: hide the background's city labels (no office claims) */
+.tgk-hero-backdrop__still { filter: blur(6px) saturate(1.05) brightness(0.85); transform: scale(1.04); opacity: 0.5; }
+
+.tgk-hero-backdrop .service-hero-content .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+/* Mobile: compact, centred hero */
+@media (max-width: 760px) {
+  .tgk-hero-backdrop .service-hero-media { display: none !important; }
+  .tgk-hero-backdrop { padding-top: 104px !important; padding-bottom: 40px !important; text-align: center; }
+  .tgk-hero-backdrop h1 { margin-left: auto; margin-right: auto; }
+  .tgk-hero-backdrop p { margin-left: auto !important; margin-right: auto !important; }
+  .tgk-hero-backdrop .hero-actions,
+  .dp-hero.tgk-hero-backdrop .hero-actions { justify-content: center !important; flex-direction: column; align-items: stretch; }
+  .tgk-hero-backdrop .hero-actions .btn { width: 100%; justify-content: center; }
+  .tgk-hero-backdrop .back-link { display: inline-block; }
+  .tgk-hero-backdrop .service-hero-content { padding: 24px 20px !important; }
+}
