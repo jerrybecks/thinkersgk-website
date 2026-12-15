@@ -1,3 +1,17 @@
+# Changelog
+
+## 2026-12-15 — Delivery-partner repositioning (preview only)
+- Repositioned the site as "Your IT Delivery Partner in Japan" for global MSPs and technology service providers.
+- Rebuilt homepage (EN/JP): hero, flagship/core/specialist service pillars, MSP section with Tokyo rate card, coverage and quote turnaround, anonymised project experience, why Thinkers GK, capability statement callout, quote/partner CTA. Removed stats strip, team claims, buyer-trigger, security and support-matrix sections.
+- Rebuilt services overview (EN/JP) around ITAD (flagship), onsite engineering/Smart Hands (core), Ekahau surveys (specialist) and on-request services.
+- Rewrote itad-japan.html as the flagship ITAD page; removed NIST/"ex-ITAD founders"/SLA/client-name claims.
+- Extended partners.html with white-label terms, rate card, turnaround, onboarding and FAQ.
+- Added capability-statement.html and a one-page PDF (assets/thinkers-gk-capability-statement.pdf).
+- Shared layout: added "For MSPs" nav item; footer services column and tagline updated.
+- Contact forms: enquiry options reordered around ITAD, onsite, Wi-Fi survey and partnership.
+- Validator: updated commercial-pathway checks to the new focus pages; fixed missing Twitter metadata and homepage insight image priority.
+- Preview only; no production deployment.
+
 ## 2026-11-09 - Homepage clarity and bilingual article repairs
 - Shortened the bilingual homepage introduction and enquiry button copy; added responsive sizing, enabled the Japanese homepage's page styles, and corrected the LinkedIn structured-data URL.
 - Repaired APPI article translations and link markup, narrowed overbroad legal claims, removed unsupported compliance promises, and added official PPC references and a general-information disclaimer. Updated its modification date while preserving the existing publication dates.

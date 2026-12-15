@@ -40,6 +40,7 @@ function currentSection(file) {
     if (/^index(?:\.ja)?\.html$/i.test(name)) return 'home';
     if (/^(?:service-(?!itad)|services)(?:.*)?\.html$/i.test(name)) return 'services';
     if (/^(?:itad-japan|service-itad)(?:\.ja)?\.html$/i.test(name)) return 'itad';
+    if (/^(?:partners|capability-statement)(?:\.ja)?\.html$/i.test(name)) return 'partners';
     if (/^(?:why-us|about|case-studies)(?:\.ja)?\.html$/i.test(name)) return 'why';
     if (/^how-we-work(?:\.ja)?\.html$/i.test(name)) return 'process';
     if (/^(?:contact|get-started)(?:\.ja)?\.html$/i.test(name)) return 'contact';
@@ -57,7 +58,8 @@ function navigationMarkup(file, html) {
     const items = [
         ['home', localizedFile('index', japanese), 'Home', 'ホーム'],
         ['services', localizedFile('services', japanese), 'Services', 'サービス'],
-        ['itad', 'itad-japan.html', 'ITAD Japan', 'ITAD 日本'],
+        ['itad', localizedFile('itad-japan', japanese), 'ITAD Japan', 'ITAD 日本'],
+        ['partners', localizedFile('partners', japanese), 'For MSPs', 'MSPパートナー'],
         ['why', localizedFile('why-us', japanese), 'Why Thinkers GK', '選ばれる理由'],
         ['process', localizedFile('how-we-work', japanese), 'How We Work', '進め方'],
         ['insights', 'blog/index.html', 'Insights', 'インサイト'],
@@ -94,7 +96,7 @@ function footerMarkup(file, html) {
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="${local('index')}" class="nav-brand"><img src="${href(LOGO_FILE)}" alt="Thinkers GK" class="nav-logo nav-logo--new"></a>
-        <p data-en="Bilingual IT services for local and international businesses across Japan." data-ja="日本国内企業と在日外資系企業向けのバイリンガルITサービス。">${text('Bilingual IT services for local and international businesses across Japan.', '日本国内企業と在日外資系企業向けのバイリンガルITサービス。')}</p>
+        <p data-en="Your IT delivery partner in Japan. Tokyo-based, nationwide through vetted local partners." data-ja="日本におけるITデリバリーパートナー。東京を拠点に、国内パートナーと連携して全国対応。">${text('Your IT delivery partner in Japan. Tokyo-based, nationwide through vetted local partners.', '日本におけるITデリバリーパートナー。東京を拠点に、国内パートナーと連携して全国対応。')}</p>
       </div>
       <div class="footer-col">
         <h4 data-en="Company" data-ja="会社情報">${text('Company', '会社情報')}</h4>
@@ -109,13 +111,12 @@ function footerMarkup(file, html) {
       </div>
       <div class="footer-col">
         <h4 data-en="Services" data-ja="サービス">${text('Services', 'サービス')}</h4>
-        <a href="${local('service-it-support')}" data-en="IT Support" data-ja="ITサポート">${text('IT Support', 'ITサポート')}</a>
-        <a href="${local('service-field-engineering')}" data-en="Field Engineering" data-ja="フィールドエンジニアリング">${text('Field Engineering', 'フィールドエンジニアリング')}</a>
-        <a href="${local('service-cybersecurity')}" data-en="Cybersecurity" data-ja="サイバーセキュリティ">${text('Cybersecurity', 'サイバーセキュリティ')}</a>
-        <a href="${href('itad-japan.html')}" data-en="ITAD Japan" data-ja="ITAD 日本">${text('ITAD Japan', 'ITAD 日本')}</a>
-        <a href="${local('service-device-lifecycle')}" data-en="Device Lifecycle" data-ja="デバイスライフサイクル">${text('Device Lifecycle', 'デバイスライフサイクル')}</a>
-        <a href="${local('service-managed-services')}" data-en="Managed Services" data-ja="マネージドサービス">${text('Managed Services', 'マネージドサービス')}</a>
-        <a href="${local('service-m365-saas')}" data-en="Microsoft 365 &amp; Intune" data-ja="Microsoft 365 / Intune">${text('Microsoft 365 &amp; Intune', 'Microsoft 365 / Intune')}</a>
+        <a href="${local('itad-japan')}" data-en="ITAD Japan" data-ja="ITAD 日本">${text('ITAD Japan', 'ITAD 日本')}</a>
+        <a href="${local('service-field-engineering')}" data-en="Onsite Engineering &amp; Smart Hands" data-ja="オンサイトエンジニア">${text('Onsite Engineering &amp; Smart Hands', 'オンサイトエンジニア')}</a>
+        <a href="${local('service-asset-lifecycle')}" data-en="Asset Lifecycle" data-ja="IT資産ライフサイクル">${text('Asset Lifecycle', 'IT資産ライフサイクル')}</a>
+        <a href="${local('service-wifi-survey')}" data-en="Ekahau Wi-Fi Surveys" data-ja="Ekahau Wi-Fiサーベイ">${text('Ekahau Wi-Fi Surveys', 'Ekahau Wi-Fiサーベイ')}</a>
+        <a href="${local('partners')}" data-en="MSP Partners" data-ja="MSPパートナー">${text('MSP Partners', 'MSPパートナー')}</a>
+        <a href="${href('capability-statement.html')}" data-en="Capability Statement" data-ja="会社概要資料">${text('Capability Statement', '会社概要資料')}</a>
       </div>
       <div class="footer-col">
         <h4 data-en="Contact" data-ja="連絡先">${text('Contact', '連絡先')}</h4>
@@ -123,7 +124,6 @@ function footerMarkup(file, html) {
         <a href="tel:+819063667901" data-en="+81 90-6366-7901" data-ja="090-6366-7901">${text('+81 90-6366-7901', '090-6366-7901')}</a>
         <a href="https://www.linkedin.com/company/thinkers-gk/" class="footer-social-link footer-social-link--linkedin" target="_blank" rel="noopener noreferrer" aria-label="Thinkers GK on LinkedIn"><svg class="footer-social-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14Zm1.78 13.02H3.54V9H7.1v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span data-en="LinkedIn" data-ja="LinkedIn">LinkedIn</span></a>
         <a href="https://x.com/ThinkersGK" class="footer-social-link footer-social-link--x" target="_blank" rel="noopener noreferrer" aria-label="Thinkers GK on X"><span data-en="X" data-ja="X">X</span></a>
-        <a href="https://lin.ee/6Q3Z5jw" class="footer-social-link footer-social-link--line" target="_blank" rel="noopener noreferrer" aria-label="Thinkers GK on LINE"><span data-en="Add on LINE" data-ja="LINEで追加">${text('Add on LINE', 'LINEで追加')}</span></a>
         <span data-en="2F-C, Shibuya Dogenzaka Tokyu Bldg, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo" data-ja="〒150-0043 東京都渋谷区道玄坂1-10-8 渋谷道玄坂東急ビル2F-C">${text('2F-C, Shibuya Dogenzaka Tokyu Bldg, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo', '〒150-0043 東京都渋谷区道玄坂1-10-8 渋谷道玄坂東急ビル2F-C')}</span>
       </div>
     </div>
