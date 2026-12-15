@@ -100,3 +100,17 @@
 .dp-hero--services h1 { color: var(--color-text); -webkit-text-fill-color: currentColor; opacity: 1; }
 .dp-hero--services p.dp-hero__sub { color: var(--color-text); opacity: 1; }
 .dp-hero--services .dp-eyebrow { color: var(--color-text); opacity: 1; }
+
+/* Whole service card is clickable (scripts/card-links.js follows the card's own link) */
+.dp-pillar, .dp-item { position: relative; }
+.dp-pillar:has(> a.btn),
+.dp-item:has(a.btn) { cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.dp-pillar:has(> a.btn):hover,
+.dp-item:has(a.btn):hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--color-accent); }
+.dp-pillar:has(> a.btn):focus-within,
+.dp-item:has(a.btn):focus-within { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+a.home-cinematic-hero__signal--link { color: inherit; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+a.home-cinematic-hero__signal--link:hover { transform: translateY(-3px); border-color: rgba(125, 184, 255, 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .dp-pillar, .dp-item, a.home-cinematic-hero__signal--link { transition: none; }
+}
