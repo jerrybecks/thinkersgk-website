@@ -84,3 +84,7 @@
   .dp-pillars, .dp-split, .dp-grid, .dp-grid--4, .dp-grid--2, .dp-strip { grid-template-columns: 1fr; }
   .dp-hero { padding: 108px 0 48px; }
 }
+
+/* Existing brand waves, palette and hero remain unchanged. */
+.dp-pillar__photo{display:block;width:100%;height:clamp(128px,15vw,190px);object-fit:cover;object-position:center;border-radius:calc(var(--radius) * .65);margin:0 0 .4rem}.dp-pillar--flagship .dp-pillar__photo{object-position:center}.dp-pillar:has(.dp-pillar__photo){padding:1.25rem}.dp-pillar:has(.dp-pillar__photo) h3{font-size:clamp(1.15rem,1.5vw,1.4rem)}
+@media(max-width:680px){.dp-pillar__photo{height:180px}}
