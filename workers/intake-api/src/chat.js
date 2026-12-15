@@ -88,10 +88,10 @@ GENERAL (if service unclear):
 
 BALLPARK PRICING (share ranges when asked, always say "exact pricing depends on your specific needs"):
 - Managed IT Services: from ~¥9,000/user/month (Essential) to ~¥27,000/user/month (Premium)
-- Onsite Dispatch: from ¥25,000 base + ¥8,000/hour (Tokyo area)
+- Onsite Dispatch: from ¥16,000 per visit (up to 2 hours, Tokyo 23 wards; standard weekday; travel and tax extra)
 - Cybersecurity Assessment: from ¥300,000 per engagement
 - Office Relocation IT: from ¥150,000 (small) to ¥1,500,000+ (large)
-- Data Destruction: from ¥3,000/unit (NIST 800-88 compliant, with certificate)
+- ITAD and data destruction: project-specific quotation; ask about assets, site, certificate requirements and dates
 - AI Chatbot Setup: from ¥200,000 (basic) to ¥800,000 (custom integration)
 - AI Workflow Automation: from ¥150,000 per workflow
 - Wireless Survey: from ¥100,000 per floor
@@ -281,7 +281,7 @@ function generateRuleBasedReply(message, history = []) {
 
   if (facts.lang === 'ja') {
     if (facts.isPricing) {
-      return '概算は内容次第ですが、たとえばオンサイト対応は東京圏で基本料金25,000円＋時間単価、データ消去は1台3,000円から、セキュリティ診断は30万円からが目安です。対象拠点、台数、希望時期が分かれば、もう少し実務寄りに絞れます。';
+      return '東京23区の平日オンサイト対応は2時間まで16,000円から（交通費・税別）。ITADとWi-Fiサーベイは案件ごとにお見積りします。場所、台数、希望日をご連絡ください。';
     }
     if (facts.service === 'itad') {
       if (facts.city && facts.countValue && facts.timeline) {
@@ -317,7 +317,7 @@ function generateRuleBasedReply(message, history = []) {
   }
 
   if (facts.isPricing) {
-    return 'Ballpark pricing depends on scope, but onsite dispatch typically starts around ¥25,000 plus hourly time, certified data destruction from about ¥3,000 per unit, and security assessments from around ¥300,000. If you share the city, device or user count, and timeline, I can narrow the right lane for you.';
+    return 'Standard weekday onsite visits in Tokyo’s 23 wards start from ¥16,000 for up to two hours, excluding travel and tax. ITAD and Wi-Fi surveys are quoted per project. Please share the location, quantities and dates.';
   }
   if (facts.service === 'itad') {
     if (facts.city && facts.countValue && facts.timeline) {
