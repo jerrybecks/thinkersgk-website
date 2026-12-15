@@ -125,8 +125,8 @@ def check_analytics_disclosure(errors: list[str]) -> None:
         errors.append("HTML pages: existing Umami Cloud script reference is missing")
 
     disclosures = {
-        "privacy-policy.html": ("Google Analytics 4", "GA4", "Umami Cloud", "denied by default", "Umami's data collection"),
-        "privacy-policy.ja.html": ("Google Analytics 4", "GA4", "Umami Cloud", "初期状態で拒否", "Umamiのデータ収集"),
+        "privacy-policy.html": ("Google Analytics 4", "GA4", "Umami Cloud", "denied by default", "does not use cookies"),
+        "privacy-policy.ja.html": ("Google Analytics 4", "GA4", "Umami Cloud", "初期状態で拒否", "Cookieを使用しない"),
     }
     for rel, markers in disclosures.items():
         text = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")
