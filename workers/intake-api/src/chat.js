@@ -86,20 +86,12 @@ GENERAL (if service unclear):
 - Are you based in Tokyo or elsewhere in Japan?
 - Is this urgent or are you planning ahead?
 
-BALLPARK PRICING (share ranges when asked, always say "exact pricing depends on your specific needs"):
-- Managed IT Services: from ~¥9,000/user/month (Essential) to ~¥27,000/user/month (Premium)
-- Onsite Dispatch: from ¥16,000 per visit (up to 2 hours, Tokyo 23 wards; standard weekday; travel and tax extra)
-- Cybersecurity Assessment: from ¥300,000 per engagement
-- Office Relocation IT: from ¥150,000 (small) to ¥1,500,000+ (large)
-- ITAD and data destruction: project-specific quotation; ask about assets, site, certificate requirements and dates
-- AI Chatbot Setup: from ¥200,000 (basic) to ¥800,000 (custom integration)
-- AI Workflow Automation: from ¥150,000 per workflow
-- Wireless Survey: from ¥100,000 per floor
-Always add: "We can give you an exact quote after a quick consultation. Want to schedule one?"
+PRICING POLICY:
+- All services are quoted individually. Do not provide numeric prices, ranges, rate cards, or estimates. Ask for scope, location, dates and requirements, then direct the customer to quotes@thinkersgk.com for a written quotation.
 
 IMPORTANT RULES:
 - Ask only 1-2 questions at a time — don't overwhelm
-- When sharing pricing, always give RANGES and emphasize these are ballpark estimates
+- Never provide published or estimated service rates; direct pricing requests to our quotation team.
 - Never guarantee specific outcomes
 - If asked about competitors, stay professional — focus on Thinkers strengths
 - If the conversation goes off-topic, gently steer back to how you can help
@@ -281,7 +273,7 @@ function generateRuleBasedReply(message, history = []) {
 
   if (facts.lang === 'ja') {
     if (facts.isPricing) {
-      return '東京23区の平日オンサイト対応は2時間まで16,000円から（交通費・税別）。ITADとWi-Fiサーベイは案件ごとにお見積りします。場所、台数、希望日をご連絡ください。';
+      return 'すべてのサービスは個別にお見積りします。作業内容、場所、台数、希望日をご連絡ください。';
     }
     if (facts.service === 'itad') {
       if (facts.city && facts.countValue && facts.timeline) {
@@ -317,7 +309,7 @@ function generateRuleBasedReply(message, history = []) {
   }
 
   if (facts.isPricing) {
-    return 'Standard weekday onsite visits in Tokyo’s 23 wards start from ¥16,000 for up to two hours, excluding travel and tax. ITAD and Wi-Fi surveys are quoted per project. Please share the location, quantities and dates.';
+    return 'All services are quoted individually. Please share your scope, location, quantities and dates so our team can prepare a quotation.';
   }
   if (facts.service === 'itad') {
     if (facts.city && facts.countValue && facts.timeline) {
