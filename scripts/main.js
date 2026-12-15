@@ -176,7 +176,7 @@
                         '<span data-en="Collection, secure data wiping, disposal, certificates and buyback." data-ja="回収、データ消去、適正処分、証明書発行、買取。">Collection, secure data wiping, disposal, certificates and buyback.</span>' +
                     '</a>' +
                     '<a href="' + prefix + 'service-field-engineering' + localizedSuffix + '.html" class="nav-dropdown__link">' +
-                        '<strong data-en="Onsite Engineering &amp; Smart Hands" data-ja="オンサイトエンジニア・スマートハンズ">Onsite Engineering &amp; Smart Hands</strong>' +
+                        '<strong data-en="Onsite Engineering &amp; Smart Hands" data-ja="オンサイトエンジニアリング・スマートハンズ">Onsite Engineering &amp; Smart Hands</strong>' +
                         '<span data-en="Runbook-based installs, troubleshooting, rack-and-stack, AV and deployments." data-ja="手順書に沿った設置、障害対応、ラック作業、AV機器、端末展開。">Runbook-based installs, troubleshooting, rack-and-stack, AV and deployments.</span>' +
                     '</a>' +
                     '<a href="' + prefix + 'service-wifi-survey.html" class="nav-dropdown__link">' +
