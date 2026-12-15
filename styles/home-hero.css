@@ -44,3 +44,6 @@
   .home-page .home-cinematic-hero .hero-actions { width: 100%; }
   .home-page .home-cinematic-hero .hero-actions .btn { width: 100%; min-height: 48px; }
 }
+
+/* Conversion content is visible even if animation resources fail. */
+.home-page .home-cinematic-hero__copy .hero-sub,.home-page .home-cinematic-hero__copy .hero-actions,.home-page .home-cinematic-hero__copy .hero-actions .btn,.home-page .home-cinematic-hero__headline-stack h1{opacity:1!important;visibility:visible!important;transform:none!important}
