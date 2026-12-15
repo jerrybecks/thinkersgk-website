@@ -18,8 +18,6 @@ id = "20694b906c0d4b2586c2892f4f5a9509"
 binding = "AI"
 
 # Environment variables (set via `wrangler secret put`)
-# TELEGRAM_BOT_TOKEN - For instant notifications to G
-# TELEGRAM_CHAT_ID   - G's Telegram user ID
 
 # Email Routing is configured in the Cloudflare dashboard:
 #   Email Routing → Email Workers → Catch-all → thinkersgk-api worker
@@ -28,5 +26,5 @@ binding = "AI"
 [vars]
 ENVIRONMENT = "production"
 ALLOWED_ORIGIN = "https://www.thinkersgk.com"
-FORWARD_TO = "thinkerstars@gmail.com"
+FORWARD_TO = "info@thinkersgk.com"
 FORM_NOTIFY_TO = "info@thinkersgk.com"

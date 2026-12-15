@@ -4,8 +4,6 @@
  * Routes:
  *   POST /api/contact    — Contact form (store + AI qualify + notify)
  *   POST /api/intake     — Detailed AI-powered client intake
- *   POST /api/chat       — Real-time AI chat (streaming SSE)
- *   POST /api/chat/escalate — Escalate chat to human engineer
  *   POST /api/email/send  — Send email via Resend (Council-approved)
  *   GET  /api/email/audit — Email audit trail (admin only)
  *   GET  /api/health      — Health check
@@ -15,7 +13,6 @@
  */
 
 import { qualifyLead } from './ai-qualify.js';
-import { handleChat, handleEscalate } from './chat.js';
 import { handleSendEmail, handleEmailAudit } from './email.js';
 import { emailHandler, handleInboxList, handleInboxRead } from './email-worker.js';
 
@@ -60,13 +57,6 @@ export default {
         return await handleIntake(request, env, ctx);
       }
 
-      if (path === '/api/chat' && request.method === 'POST') {
-        return await handleChat(request, env);
-      }
-
-      if (path === '/api/chat/escalate' && request.method === 'POST') {
-        return await handleEscalate(request, env);
-      }
 
       if (path === '/api/email/send' && request.method === 'POST') {
         return await handleSendEmail(request, env);
@@ -237,9 +227,6 @@ async function processWithAI(env, submission) {
   // Step 2: Store enriched submission in KV
   await storeSubmission(env, enrichedSubmission);
 
-  // Step 3: Send AI-enhanced Telegram notification
-  await notifyTelegram(env, enrichedSubmission);
-
   // Step 4: Direct email via Resend
   await forwardToResend(env, enrichedSubmission);
 }
@@ -312,94 +299,6 @@ async function storeSubmission(env, submission) {
     console.log(`Stored ${prefix} submission ${submission.id}`);
   } catch (err) {
     console.error('KV store error:', err);
-  }
-}
-
-// ─── Telegram Notification (AI-enhanced) ───────────────────────────
-
-async function notifyTelegram(env, submission) {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
-
-  const emoji = {
-    'it-support': '🖥️', 'field-engineering': '🔧', 'cybersecurity': '🔒',
-    'asset-lifecycle': '📦', 'cloud-consulting': '☁️', 'managed-services': '🛠️',
-    'onsite-dispatch': '🚗', 'office-relocation': '🏢', 'project-management': '📋',
-    'networking': '🌐', 'av-solutions': '🎥', 'voip': '📞', 'other': '📝'
-  };
-
-  const q = submission.qualification;
-  const serviceEmoji = emoji[submission.service] || '📩';
-  const isIntake = submission.source === 'website-intake';
-
-  // Score visualization
-  const scoreBar = q ? ('🟢'.repeat(Math.min(q.score, 10)) + '⚪'.repeat(10 - Math.min(q.score, 10))) : '';
-  const urgencyEmoji = { low: '🟢', medium: '🟡', high: '🟠', critical: '🔴' };
-
-  const lines = [
-    `${serviceEmoji} <b>${isIntake ? '🤖 AI-Qualified Lead' : 'New Website Inquiry'}</b>`,
-    ``
-  ];
-
-  // AI Qualification block
-  if (q) {
-    lines.push(
-      `📊 <b>Lead Score:</b> ${q.score}/10 ${scoreBar}`,
-      `${urgencyEmoji[q.urgency] || '🟡'} <b>Urgency:</b> ${q.urgency.toUpperCase()}`,
-      `🎯 <b>Best Match:</b> ${escapeHtml(q.service_match)}`,
-      `👨‍💼 <b>Route to:</b> @${q.agent}`,
-      q.tags.length > 0 ? `🏷️ ${q.tags.map(t => '#' + t).join(' ')}` : null,
-      ``,
-      `💡 <b>AI Summary:</b>`,
-      `<i>${escapeHtml(q.summary)}</i>`,
-      ``,
-      `📝 <b>Suggested Action:</b>`,
-      `<i>${escapeHtml(q.suggested_response)}</i>`,
-      ``
-    );
-  }
-
-  // Contact details
-  lines.push(
-    `─── Contact Details ───`,
-    `👤 <b>Name:</b> ${escapeHtml(submission.name)}`,
-    `📧 <b>Email:</b> ${escapeHtml(submission.email)}`,
-    submission.company ? `🏢 <b>Company:</b> ${escapeHtml(submission.company)}` : null,
-    `🌍 <b>Country:</b> ${submission.country}`
-  );
-
-  // Intake-specific fields
-  if (isIntake) {
-    if (submission.employees) lines.push(`👥 <b>Employees:</b> ${escapeHtml(submission.employees)}`);
-    if (submission.budget) lines.push(`💰 <b>Budget:</b> ${escapeHtml(submission.budget)}`);
-    if (submission.timeline) lines.push(`⏱️ <b>Timeline:</b> ${escapeHtml(submission.timeline)}`);
-    if (submission.current_provider) lines.push(`🔄 <b>Current Provider:</b> ${escapeHtml(submission.current_provider)}`);
-    if (submission.pain_points) lines.push(`⚠️ <b>Pain Points:</b> ${escapeHtml(submission.pain_points)}`);
-  }
-
-  lines.push(
-    ``,
-    `💬 <b>Message:</b>`,
-    escapeHtml(submission.message).slice(0, 800),
-    ``,
-    `🕐 ${submission.timestamp}`
-  );
-
-  const text = lines.filter(Boolean).join('\n');
-
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: env.TELEGRAM_CHAT_ID,
-        text: text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true
-      })
-    });
-    if (!res.ok) console.error('Telegram API error:', await res.text());
-  } catch (err) {
-    console.error('Telegram notification failed:', err);
   }
 }
 
