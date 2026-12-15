@@ -103,7 +103,7 @@ function footerMarkup(file, html) {
         <a href="${local('about')}" data-en="About" data-ja="会社概要">${text('About', '会社概要')}</a>
         <a href="${local('services')}" data-en="Services" data-ja="サービス">${text('Services', 'サービス')}</a>
         <a href="${local('why-us')}" data-en="Why Thinkers GK" data-ja="選ばれる理由">${text('Why Thinkers GK', '選ばれる理由')}</a>
-        <a href="${href('case-studies.html')}" data-en="Case Studies" data-ja="導入事例">${text('Case Studies', '導入事例')}</a>
+        <a href="${local('case-studies')}" data-en="Case Studies" data-ja="導入事例">${text('Case Studies', '導入事例')}</a>
         <a href="${local('how-we-work')}" data-en="How We Work" data-ja="進め方">${text('How We Work', '進め方')}</a>
         <a href="${href('blog/index.html')}" data-en="Insights" data-ja="インサイト">${text('Insights', 'インサイト')}</a>
         <a href="${local('contact')}" data-en="Contact Us" data-ja="お問い合わせ">${text('Contact Us', 'お問い合わせ')}</a>
@@ -117,7 +117,7 @@ function footerMarkup(file, html) {
         <a href="${local('service-asset-lifecycle')}" data-en="Asset Lifecycle" data-ja="IT資産ライフサイクル">${text('Asset Lifecycle', 'IT資産ライフサイクル')}</a>
         <a href="${local('service-wifi-survey')}" data-en="Ekahau Wi-Fi Surveys" data-ja="Ekahau Wi-Fiサーベイ">${text('Ekahau Wi-Fi Surveys', 'Ekahau Wi-Fiサーベイ')}</a>
         <a href="${local('partners')}" data-en="MSP Partners" data-ja="MSPパートナー">${text('MSP Partners', 'MSPパートナー')}</a>
-        <a href="${href('capability-statement.html')}" data-en="Capability Statement" data-ja="会社概要資料">${text('Capability Statement', '会社概要資料')}</a>
+        <a href="${local('capability-statement')}" data-en="Capability Statement" data-ja="会社概要資料">${text('Capability Statement', '会社概要資料')}</a>
       </div>
       <div class="footer-col">
         <h4 data-en="Contact" data-ja="連絡先">${text('Contact', '連絡先')}</h4>
