@@ -1,0 +1,98 @@
+/* Homepage-style animated backdrop (globe still, dark overlay, grid, live circuit traces)
+   reused on the main inner pages. Applied by scripts/page-hero-backdrop.js. */
+.tgk-hero-backdrop {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(40, 116, 240, 0.22), transparent 30%),
+    radial-gradient(circle at 85% 18%, rgba(8, 145, 178, 0.18), transparent 26%),
+    linear-gradient(135deg, #07111f 0%, #0b1730 42%, #101f3f 100%) !important;
+  color: #e5eefb;
+}
+.tgk-hero-backdrop::before,
+.tgk-hero-backdrop::after { display: none !important; }
+.tgk-hero-backdrop > .color-pulse-bg,
+.tgk-hero-backdrop > canvas { display: none !important; }
+.tgk-hero-backdrop__layer { position: absolute; inset: 0; pointer-events: none; }
+.tgk-hero-backdrop__still {
+  z-index: 0;
+  opacity: 0.55;
+  background:
+    linear-gradient(90deg, rgba(7, 17, 31, 0.1), rgba(7, 17, 31, 0.34)),
+    url("../assets/videos/tgk-japan-globe-poster.jpg") right center / cover no-repeat;
+  filter: saturate(1.08) contrast(1.08);
+}
+.tgk-hero-backdrop__overlay {
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(3, 7, 18, 0.6) 0%, rgba(5, 11, 24, 0.36) 44%, rgba(5, 11, 24, 0.8) 100%),
+    linear-gradient(90deg, rgba(3, 7, 18, 0.86) 0%, rgba(3, 7, 18, 0.5) 50%, rgba(3, 7, 18, 0.45) 100%);
+}
+.tgk-hero-backdrop__grid {
+  z-index: 1;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.tgk-hero-backdrop__pattern {
+  z-index: 1;
+  opacity: 0.78;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 40%, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 40%, black 100%);
+}
+.tgk-hero-backdrop__pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tgk-hero-backdrop > .container,
+.tgk-hero-backdrop > .service-hero-content,
+.tgk-hero-backdrop > :not(.tgk-hero-backdrop__layer) { position: relative; z-index: 2; }
+
+/* Readable light text on the dark backdrop */
+.tgk-hero-backdrop h1,
+.tgk-hero-backdrop h2 { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; background: none !important; }
+.tgk-hero-backdrop p,
+.tgk-hero-backdrop li,
+.tgk-hero-backdrop .dp-hero__sub,
+.tgk-hero-backdrop .dp-hero__note { color: rgba(226, 236, 250, 0.9) !important; opacity: 1 !important; }
+.tgk-hero-backdrop .dp-eyebrow,
+.tgk-hero-backdrop .section-label,
+.tgk-hero-backdrop .hero-badge { color: #93c5fd !important; opacity: 1 !important; }
+.tgk-hero-backdrop .back-link { color: rgba(226, 236, 250, 0.8) !important; }
+.tgk-hero-backdrop .back-link:hover { color: #ffffff !important; }
+.tgk-hero-backdrop .btn-ghost,
+.tgk-hero-backdrop .btn-secondary {
+  color: #ffffff !important;
+  border-color: rgba(226, 236, 250, 0.55) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+.tgk-hero-backdrop .btn-ghost:hover,
+.tgk-hero-backdrop .btn-secondary:hover { background: rgba(255, 255, 255, 0.14) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tgk-hero-backdrop .tgk-circuit-trace--live { animation: none; }
+}
+
+/* Glass panels inside the hero go dark so light text stays readable */
+.tgk-hero-backdrop .service-hero-content,
+.tgk-hero-backdrop .service-hero-media__card {
+  background: rgba(8, 15, 30, 0.72) !important;
+  border-color: rgba(125, 184, 255, 0.22) !important;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45) !important;
+  backdrop-filter: blur(10px);
+}
+.tgk-hero-backdrop .service-hero-media__card h2,
+.tgk-hero-backdrop .service-hero-media__card h3,
+.tgk-hero-backdrop .service-hero-media__card strong { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+.tgk-hero-backdrop .service-hero-media__card span,
+.tgk-hero-backdrop .service-hero-content .section-label {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: rgba(147, 197, 253, 0.35) !important;
+}
+.tgk-hero-backdrop .container > div > span:not(.section-label):not(.dp-eyebrow) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(226, 236, 250, 0.28) !important;
+  color: rgba(226, 236, 250, 0.92) !important;
+}
+.dp-hero.tgk-hero-backdrop .hero-actions { justify-content: flex-start; }
