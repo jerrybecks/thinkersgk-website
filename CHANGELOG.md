@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Online project requests (preview only)
+- Added six English and Japanese intake flows with optional downloads, validation and editable summaries. Submission is simulated in memory. No email, backend or CRM integration is enabled.
+
 ## 2026-12-23 — Project downloads (preview only)
 - Replaced the ten text downloads in each language with six fillable A4 checklists, two reference guides and two fictional examples. Added Excel registers for retirement, moves and equipment handover in English and Japanese.
 
