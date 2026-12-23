@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Client expectations (preview only)
+- Updated the English and Japanese homepage and partner page to clarify white-label delivery, regional coverage, survey lead times and vendor documentation. Moved expectations above services and added a project walkthrough and FAQs.
+
 ## 2026-12-15 — Delivery-partner repositioning (preview only)
 - Repositioned the site as "Your IT Delivery Partner in Japan" for global MSPs and technology service providers.
 - Rebuilt homepage (EN/JP): hero, flagship/core/specialist service pillars, MSP section with Tokyo rate card, coverage and quote turnaround, anonymised project experience, why Thinkers GK, capability statement callout, quote/partner CTA. Removed stats strip, team claims, buyer-trigger, security and support-matrix sections.
