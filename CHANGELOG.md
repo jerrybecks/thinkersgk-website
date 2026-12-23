@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Project planning and supplier review (preview only)
+- Added a bilingual project guide library with eight downloadable checklists and references plus two illustrative reports. Linked the task chooser, coverage regions, partner onboarding, procurement guidance and service-specific enquiry forms. Clarified provider-issued documentation and quote timing.
+
 ## 2026-12-23 — Client expectations (preview only)
 - Synced standalone Japanese pages, expanded the nine client expectations and added four examples from published case studies. Clarified partner enquiries, ITAD records and survey scheduling in both languages.
 - Updated the English and Japanese homepage and partner page to clarify white-label delivery, regional coverage, survey lead times and vendor documentation. Moved expectations above services and added a project walkthrough and FAQs.
