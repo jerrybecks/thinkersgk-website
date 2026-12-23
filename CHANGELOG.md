@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Project downloads (preview only)
+- Replaced the ten text downloads in each language with six fillable A4 checklists, two reference guides and two fictional examples. Added Excel registers for retirement, moves and equipment handover in English and Japanese.
+
 ## 2026-12-23 — Project planning and supplier review (preview only)
 - Added a bilingual project guide library with eight downloadable checklists and references plus two illustrative reports. Linked the task chooser, coverage regions, partner onboarding, procurement guidance and service-specific enquiry forms. Clarified provider-issued documentation and quote timing.
 
