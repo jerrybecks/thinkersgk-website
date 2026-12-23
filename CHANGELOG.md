@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-23 — Client expectations (preview only)
+- Synced standalone Japanese pages, expanded the nine client expectations and added four examples from published case studies. Clarified partner enquiries, ITAD records and survey scheduling in both languages.
 - Updated the English and Japanese homepage and partner page to clarify white-label delivery, regional coverage, survey lead times and vendor documentation. Moved expectations above services and added a project walkthrough and FAQs.
 
 ## 2026-12-15 — Delivery-partner repositioning (preview only)
