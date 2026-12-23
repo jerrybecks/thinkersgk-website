@@ -1,6 +1,6 @@
 /* Shared contact-page and partner-page components provide the base styling. */
 .rq[hidden],.rq [hidden]{display:none!important}
-.resources-page .rq{scroll-margin-top:86px;padding-block:clamp(1.5rem,4vw,3rem)}
+.resources-page .rq{scroll-margin-top:0;padding-block:1rem 3rem}
 .rq .contact-layout>*{min-width:0}
 .rq .contact-form-heading{margin-bottom:1rem}
 .rq .dp-eyebrow{margin-bottom:.5rem}
@@ -31,7 +31,7 @@
 .resources-page #planning details[open]{background:var(--color-bg-alt);padding:0 1.25rem 1.25rem;border-radius:var(--radius)}
 .resources-page #planning details[open] summary{border-color:transparent}
 @media(max-width:768px){
- .resources-page .rq{scroll-margin-top:70px}
+ .resources-page .rq{padding-top:.25rem}
  .rq .form-group :is(input,textarea,select){font-size:16px;padding:.7rem}
  .rq .contact-submit-row{flex-direction:column-reverse}
  .rq .contact-form-heading h2{text-align:center}
@@ -40,3 +40,6 @@
  .rq-links,#planning .tg-actions{justify-content:center;gap:.25rem 1rem}
 }
 @media(max-width:540px){.rq-pair{display:block}}
+
+.rq #rq-title:focus{outline:none}
+#rq-tips{list-style:disc}
