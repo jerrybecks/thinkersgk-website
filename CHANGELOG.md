@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Resource Centre design alignment (preview only)
+- Reused the partner page map, fonts and actions and the contact page forms for both languages. Added the selected checklist alongside requests. Kept submission simulated.
+
 ## 2026-12-23 — Online project requests (preview only)
 - Added six English and Japanese intake flows with optional downloads, validation and editable summaries. Submission is simulated in memory. No email, backend or CRM integration is enabled.
 
